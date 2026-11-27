@@ -44,11 +44,17 @@ jobs:
         run: |
           echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > upload-keystore.jks
 
-      - name: Compilar AAB
+      - name: Compilar AAB (Play Store)
         run: |
           cd android
           chmod +x gradlew
           ./gradlew bundleRelease
+
+      - name: Compilar APK (Teste no Celular)
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
 
       - name: Assinar AAB
         env:
@@ -58,8 +64,14 @@ jobs:
         run: |
           jarsigner -verbose -sigalg SHA256withRSA -digestalg SHA-256 -keystore upload-keystore.jks -storepass "$KEYSTORE_PASSWORD" -keypass "$KEY_PASSWORD" android/app/build/outputs/bundle/release/app-release.aab "$KEY_ALIAS"
 
-      - name: Disponibilizar arquivo AAB Assinado
+      - name: Disponibilizar AAB Assinado
         uses: actions/upload-artifact@v4
         with:
           name: Drop-Android-AAB-Assinado
           path: android/app/build/outputs/bundle/release/app-release.aab
+
+      - name: Disponibilizar APK de Teste
+        uses: actions/upload-artifact@v4
+        with:
+          name: Drop-Android-APK-Teste
+          path: android/app/build/outputs/apk/debug/app-debug.apk
