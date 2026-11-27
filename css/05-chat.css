@@ -220,68 +220,6 @@
   -webkit-overflow-scrolling: touch;
 }
 
-/* ============================================
-   CHAT SILENCIADO (Você foi silenciado)
-============================================ */
-
-.toast-silenciado-nex {
-  background: rgba(37, 99, 235, 0.2);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(96, 165, 250, 0.4);
-  color: #bfdbfe;
-  padding: 12px 16px;
-  border-radius: 16px;
-  font-size: 13px;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  margin: 10px auto;
-  width: fit-content;
-  max-width: 90%;
-  text-align: center;
-  animation: fadeInToastSilenciado 0.3s ease;
-  z-index: 10;
-}
-
-@keyframes fadeInToastSilenciado {
-  from { opacity: 0; transform: translateY(-10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.chat-bottom.silenciado {
-  pointer-events: none;
-  opacity: 0.6;
-}
-
-.chat-bottom.silenciado textarea {
-  background: rgba(255, 255, 255, 0.05);
-  color: #94a3b8;
-  cursor: not-allowed;
-}
-
-.chat-bottom.silenciado textarea::placeholder {
-  color: #64748b;
-}
-
-.chat-bottom.silenciado .chat-action-btn {
-  background: rgba(255, 255, 255, 0.05);
-  color: #64748b;
-  cursor: not-allowed;
-}
-
-.chat-bottom.silenciado .send-btn {
-  background: rgba(239, 68, 68, 0.2);
-  color: #fca5a5;
-  cursor: not-allowed;
-}
-
-.chat-bottom.silenciado #micBtn,
-.chat-bottom.silenciado #btnAnexoNex {
-  display: none !important;
-}
 
 /* ============================================
    RODAPÉ DO CHAT (INPUT + BOTÕES) — SAFE-AREA-BOTTOM
@@ -788,27 +726,6 @@
   flex-shrink: 0;
 }
 
-/* ============================================
-   INDICADOR DE SILENCIADO NO CARD
-============================================ */
-
-.nex-chat.silenciado {
-  border-color: transparent !important;
-}
-
-.nex-chat.silenciado.unread-chat {
-  border: 2px solid #2563eb !important;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15),
-              0 8px 20px rgba(37, 99, 235, 0.22);
-}
-
-.nex-chat.silenciado .nex-info h3::after {
-  content: '🔕';
-  font-size: 12px;
-  margin-left: 6px;
-  opacity: 0.7;
-  vertical-align: middle;
-}
 
 /* ============================================
    MODAL DE MÍDIAS COMPARTILHADAS

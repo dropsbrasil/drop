@@ -175,7 +175,7 @@
 .nex-midia-viewer .viewer-media iframe {
   width: 100%;
   height: 100%;
-  object-fit: cover; /* ⚠️ MÁGICA: Preenche a tela sem bordas */
+  object-fit: contain; /* ✅ MUDANÇA AQUI: Mostra a imagem inteira sem cortar */
   border-radius: 0;
   box-shadow: none;
   display: block;
@@ -431,15 +431,18 @@
   border: 1px solid rgba(255, 255, 255, 0.2);
   color: #fff;
   
-  padding: 12px 24px;
-  border-radius: 50px;
+  padding: 12px 20px;
+  border-radius: 16px; /* ⚠️ MUDANÇA: 50px -> 16px (fica melhor para 2 linhas) */
   
   font-size: 13px;
   font-weight: 600;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   text-align: center;
   line-height: 1.4;
-  white-space: nowrap;
+
+  width: calc(100% - 40px); /* ⚠️ NOVO: Ocupa a largura da tela menos as bordas */
+  max-width: 400px;         /* ⚠️ NOVO: Não deixa ficar gigante em telas maiores */
+  white-space: normal;      /* ⚠️ MUDANÇA: Permite quebrar linha */
   
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
   
