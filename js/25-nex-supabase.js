@@ -1758,76 +1758,16 @@ async function uploadMidiaNexSupabase(arquivo, tipo) {
   // SILENCIADOS
   // ============================================
   async function carregarSilenciadosSupabase() {
-    if (!window.supabaseClient) return;
-
-    try {
-      const { data: { user } } = await window.supabaseClient.auth.getUser();
-      if (!user) return;
-
-      // 1. IDs de quem EU silenciei
-      const { data: euSilenciei } = await window.supabaseClient
-        .from('silenciados')
-        .select('silenciado_id')
-        .eq('usuario_id', user.id);
-
-      // 2. IDs de quem ME silenciou
-      const { data: meSilenciou } = await window.supabaseClient
-        .from('silenciados')
-        .select('usuario_id')
-        .eq('silenciado_id', user.id);
-
-      const idsEuSilenciei = (euSilenciei || []).map(s => s.silenciado_id);
-      const idsMeSilenciou = (meSilenciou || []).map(s => s.usuario_id);
-      const todosIds = [...new Set([...idsEuSilenciei, ...idsMeSilenciou])];
-
-      const quemEuSilenciei = new Set();
-      const quemMeSilenciou = new Set();
-
-      if (todosIds.length) {
-        // 3. Busca usernames de todos de uma vez
-        const { data: perfis } = await window.supabaseClient
-          .from('profiles')
-          .select('id, username')
-          .in('id', todosIds);
-
-        const mapa = {};
-        (perfis || []).forEach(p => {
-          mapa[p.id] = String(p.username || '')
-            .replace(/^@/, '').toLowerCase().trim();
-        });
-
-        idsEuSilenciei.forEach(id => {
-          const u = mapa[id];
-          if (u) quemEuSilenciei.add(u);
-        });
-
-        idsMeSilenciou.forEach(id => {
-          const u = mapa[id];
-          if (u) quemMeSilenciou.add(u);
-        });
-      }
-
-      window.__euSilencieiNex = quemEuSilenciei;
-window.__quemMeSilenciouNex = quemMeSilenciou;
-
-// ⚠️ SINCRONIZA COM O LOCALSTORAGE
-try {
-  localStorage.setItem('dropsChatsSilenciadosNex', JSON.stringify(Array.from(quemEuSilenciei)));
-} catch (e) {}
-
-console.log('🔇 Silenciados carregados:', {
-        euSilenciei: quemEuSilenciei.size,
-        meSilenciou: quemMeSilenciou.size
-      });
-
-      // Se o chat está aberto, re-aplica o bloqueio visual AGORA
-      if (typeof window.revalidarSilenciamentoNex === 'function') {
-        window.revalidarSilenciamentoNex();
-      }
-
-    } catch (err) {
-      console.warn('Erro ao carregar silenciados:', err);
-    }
+  // ⚠️ MUTE DESATIVADO PARA CORRIGIR BUG DE ENVIO
+  window.__euSilencieiNex = new Set();
+  window.__quemMeSilenciouNex = new Set();
+  
+  // Limpa o localStorage para o app não achar que tem alguém mutado
+  try {
+    localStorage.removeItem('dropsChatsSilenciadosNex');
+  } catch (e) {}
+  
+  return;
   }
 
   async function alternarSilenciarSupabase(username, acao) {

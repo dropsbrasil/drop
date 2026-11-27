@@ -18,7 +18,17 @@
   document.addEventListener('DOMContentLoaded', () => {
   console.log('🚀 Inicializando Drops...');
 
+  // ⚠️ ANTI-CACHE: Obriga o navegador a buscar a versão mais recente se der erro
+  if ('caches' in window) {
+    caches.keys().then((names) => {
+      for (let name of names) {
+        caches.delete(name);
+      }
+    }).catch(() => {});
+  }
+
   // ⚠️ REMOVE O ESCUDO ANTI-TELA BRANCA
+  
   const bootProtection = document.getElementById('bootProtectionNex');
   if (bootProtection) {
     bootProtection.style.opacity = '0';

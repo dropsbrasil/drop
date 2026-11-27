@@ -10,115 +10,6 @@
 (function () {
   'use strict';
 
-  // ============================================
-  // FUNÇÃO UTILITÁRIA DE SILENCIAMENTO
-  // ============================================
-
-  function checarSeFuiSilenciadoNex(idOuUser) {
-    if (!idOuUser) return false;
-    const lista = window.__quemMeSilenciouNex;
-    if (!lista) return false;
-
-    const alvo = String(idOuUser).replace(/^@/, '').trim().toLowerCase();
-
-    if (lista instanceof Set) {
-      for (const item of lista) {
-        if (String(item).replace(/^@/, '').trim().toLowerCase() === alvo) return true;
-      }
-      return false;
-    }
-
-    if (Array.isArray(lista)) {
-      return lista.some(item => String(item).replace(/^@/, '').trim().toLowerCase() === alvo);
-    }
-
-    return false;
-  }
-
-  // ============================================
-  // BLOQUEIO VISUAL DE SILENCIAMENTO
-  // ============================================
-
-  function aplicarSilenciamentoChatNex(usernameAberto) {
-  const silenciado = checarSeFuiSilenciadoNex(usernameAberto);
-
-  const chatBottom = document.querySelector('.chat-bottom');
-  const toastSilenciado = document.getElementById('toastSilenciadoNex');
-  const iconeEnviar = document.getElementById('iconeEnviarChatNex');
-  const iconeMudo = document.getElementById('iconeMudoChatNex');
-  const inputChat = document.getElementById('chatInput');
-  const btnEnviar = document.getElementById('btnEnviarChatNex');
-  const btnAnexo = document.getElementById('btnAnexoNex');
-  const btnMic = document.getElementById('micBtn');
-
-  if (silenciado) {
-    // ⚠️ Esconde o bloco inferior INTEIRO (input + botões)
-    if (chatBottom) {
-      chatBottom.classList.add('silenciado');
-      chatBottom.style.display = 'none';
-    }
-
-    // Mostra o card de "silenciado" cravado no rodapé
-    if (toastSilenciado) {
-      toastSilenciado.style.display = 'flex';
-      // Força a posição no rodapé para não quebrar o layout
-      toastSilenciado.style.position = 'absolute';
-      toastSilenciado.style.bottom = '0';
-      toastSilenciado.style.left = '0';
-      toastSilenciado.style.right = '0';
-      toastSilenciado.style.zIndex = '100';
-      toastSilenciado.style.backgroundColor = '#0f172a';
-      toastSilenciado.style.borderTop = '1px solid rgba(255,255,255,0.1)';
-    }
-
-    if (iconeEnviar) iconeEnviar.style.display = 'none';
-    if (iconeMudo) iconeMudo.style.display = 'block';
-
-    // Trava por segurança (defesa em profundidade)
-    if (inputChat) inputChat.disabled = true;
-    if (btnEnviar) btnEnviar.disabled = true;
-    if (btnAnexo) btnAnexo.disabled = true;
-    if (btnMic) btnMic.disabled = true;
-
-  } else {
-    // Restaura o bloco inferior normal
-    if (chatBottom) {
-      chatBottom.classList.remove('silenciado');
-      chatBottom.style.display = '';
-    }
-
-    if (toastSilenciado) {
-      toastSilenciado.style.display = 'none';
-      // Limpa os estilos forçados
-      toastSilenciado.style.position = '';
-      toastSilenciado.style.bottom = '';
-      toastSilenciado.style.left = '';
-      toastSilenciado.style.right = '';
-      toastSilenciado.style.zIndex = '';
-      toastSilenciado.style.backgroundColor = '';
-      toastSilenciado.style.borderTop = '';
-    }
-
-    if (iconeEnviar) iconeEnviar.style.display = 'block';
-    if (iconeMudo) iconeMudo.style.display = 'none';
-
-    if (inputChat) {
-      inputChat.disabled = false;
-      inputChat.placeholder = 'Digite uma mensagem...';
-    }
-    if (btnEnviar) btnEnviar.disabled = false;
-    if (btnAnexo) btnAnexo.disabled = false;
-    if (btnMic) btnMic.disabled = false;
-  }
-  }
-
-  function revalidarSilenciamentoNex() {
-    const conversaAtual = Drops.estado.conversaAtual;
-    if (!conversaAtual) return;
-    aplicarSilenciamentoChatNex(conversaAtual);
-  }
-
-  window.revalidarSilenciamentoNex = revalidarSilenciamentoNex;
 
   // ============================================
   // SKELETON DE CARREGAMENTO DO CHAT
@@ -178,7 +69,10 @@
   let mensagemParaApagarNex = null;
   let mensagemEmEdicaoNex = null;
   let textoOriginalEdicaoNex = '';
-  let msgDestacadaNex = null;
+let msgDestacadaNex = null;
+
+// ⚠️ NOVO: Evita que o app fique salvando a mesma visualização várias vezes
+const midiasVisualizadasNestaSessao = new Set();
 
   const cacheAvataresNex = {};
   const avataresEmBuscaNex = new Set();
@@ -201,29 +95,7 @@
 
     const usernameAtual = Drops.estado.conversaAtual;
 
-    // ⚠️ euSilenciei = EU silenciei ELE (preferências de notificação)
-    // ⚠️ fuiSilenciado = ELE me silenciou (bloqueio de comunicação)
-    const euSilenciei = estaSilenciadoNex(usernameAtual);
-    const fuiSilenciado = checarSeFuiSilenciadoNex(usernameAtual);
-
-    // ⚠️ Se fui silenciado, o botão "Apagar conversa" some
-    const blocoApagar = fuiSilenciado
-      ? ''
-      : `
-  <div class="chat-menu-divisor"></div>
-
-  <button type="button" class="chat-menu-item danger" data-acao="apagar">
-    <span class="chat-menu-item-icone">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" aria-hidden="true">
-        <polyline points="3 6 5 6 21 6"></polyline>
-        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
-      </svg>
-    </span>
-    <span class="chat-menu-item-texto">Apagar conversa</span>
-  </button>
-`;
-
-    menu.innerHTML = `
+        menu.innerHTML = `
   <button type="button" class="chat-menu-item" data-acao="midias">
     <span class="chat-menu-item-icone">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" aria-hidden="true">
@@ -237,27 +109,15 @@
 
   <div class="chat-menu-divisor"></div>
 
-  <button type="button" class="chat-menu-item" data-acao="silenciar">
+  <button type="button" class="chat-menu-item danger" data-acao="apagar">
     <span class="chat-menu-item-icone">
-      ${euSilenciei ? `
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" aria-hidden="true">
-          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
-          <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
-        </svg>
-      ` : `
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" aria-hidden="true">
-          <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
-          <path d="M18.63 13A17.888 17.888 0 0 1 18 8"></path>
-          <path d="M6.26 6.26A5.86 5.86 0 0 0 6 8c0 7-3 9-3 9h14"></path>
-          <path d="M18 8a6 6 0 0 0-9.33-5"></path>
-          <line x1="1" y1="1" x2="23" y2="23"></line>
-        </svg>
-      `}
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" aria-hidden="true">
+        <polyline points="3 6 5 6 21 6"></polyline>
+        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+      </svg>
     </span>
-    <span class="chat-menu-item-texto">${euSilenciei ? 'Desmutar' : 'Mute'}</span>
+    <span class="chat-menu-item-texto">Apagar conversa</span>
   </button>
-
-  ${blocoApagar}
 `;
 
     menu.querySelectorAll('.chat-menu-item').forEach((btn) => {
@@ -269,14 +129,12 @@
 
         if (acao === 'midias') {
           abrirMidiasCompartilhadasNex(usernameAtual);
-        } else if (acao === 'silenciar') {
-          alternarSilenciarChatNex(usernameAtual);
         } else if (acao === 'apagar') {
           abrirConfirmApagarChatNex(usernameAtual);
         }
       });
     });
-
+    
     menu.classList.add('aberto');
     chatMenuAbertoNex = true;
   }
@@ -298,147 +156,13 @@ document.addEventListener('click', (e) => {
   fecharMenuChatNex();
 });
 
-// ============================================
-// SILENCIAR (preferência de notificação)
-// ============================================
-// ⚠️ ATENÇÃO: essa função é para "EU silenciei ELE"
-//    (mute de notificações). O BLOQUEIO de comunicação
-//    é feito pela tabela `silenciados` do Supabase,
-//    e checado via `checarSeFuiSilenciadoNex()`.
-//    As duas coisas são independentes.
 
-function estaSilenciadoNex(username) {
-  if (!username) return false;
-  
-  const alvo = String(username).replace(/^@/, '').trim().toLowerCase();
-
-  // 1. Tenta ler da memória oficial (fonte do Supabase)
-  if (window.__euSilencieiNex) {
-    for (const item of window.__euSilencieiNex) {
-      if (String(item).replace(/^@/, '').trim().toLowerCase() === alvo) {
-        return true;
-      }
-    }
-  }
-
-  // 2. Fallback: Tenta ler do localStorage (caso o Supabase ainda não tenha carregado)
-  try {
-    const lista = JSON.parse(
-      localStorage.getItem('dropsChatsSilenciadosNex') || '[]'
-    );
-    return Array.isArray(lista) && lista.some(i => String(i).replace(/^@/, '').trim().toLowerCase() === alvo);
-  } catch (e) {
-    return false;
-  }
-}
-
-function salvarSilenciadosNex(lista) {
-  try {
-    localStorage.setItem(
-      'dropsChatsSilenciadosNex',
-      JSON.stringify(Array.isArray(lista) ? lista : [])
-    );
-  } catch (e) {}
-}
-
-async function alternarSilenciarChatNex(username) {
-  if (!username) return;
-
-  const lista = (() => {
-    try {
-      return JSON.parse(
-        localStorage.getItem('dropsChatsSilenciadosNex') || '[]'
-      );
-    } catch (e) {
-      return [];
-    }
-  })();
-
-  const index = lista.indexOf(username);
-  let ativouSilencio = false;
-
-  if (index === -1) {
-    lista.push(username);
-    ativouSilencio = true;
-  } else {
-    lista.splice(index, 1);
-  }
-
-  salvarSilenciadosNex(lista);
-
-  if (!window.__euSilencieiNex) window.__euSilencieiNex = new Set();
-  if (ativouSilencio) {
-    window.__euSilencieiNex.add(username);
-  } else {
-    window.__euSilencieiNex.delete(username);
-  }
-
-  // ⚠️ Atualiza no Supabase (é ISSO que faz o B ver o bloqueio)
-  if (typeof window.alternarSilenciarSupabase === 'function') {
-    try {
-      await window.alternarSilenciarSupabase(
-        username,
-        ativouSilencio ? 'silenciar' : 'dessilenciar'
-      );
-    } catch (err) {
-      console.warn('Erro ao alternar silenciar no Supabase:', err);
-    }
-  }
-
-  // ⚠️ FALLBACK: recarrega do Supabase
-  //    Garante que __quemMeSilenciouNex e __euSilencieiNex
-  //    estejam sincronizados mesmo se o realtime falhar.
-  if (typeof window.carregarSilenciadosSupabase === 'function') {
-    try {
-      await window.carregarSilenciadosSupabase();
-    } catch (err) {
-      console.warn('Erro ao recarregar silenciados:', err);
-    }
-  }
-
-  atualizarSilenciadoNoCardNex(username);
-
-  window.mostrarToastNex?.(
-  ativouSilencio ? 'Conversa mutada' : 'Conversa desmutada',
-  'info'
-);
-}
-
-function atualizarSilenciadoNoCardNex(username) {
-  if (!username) return;
-
-  const card =
-    typeof window.obterCardConversaNex === 'function'
-      ? window.obterCardConversaNex(username)
-      : document.querySelector(`.nex-chat[data-chat="${username}"]`);
-
-  if (!card) return;
-
-  card.classList.toggle('silenciado', estaSilenciadoNex(username));
-
-  if (estaSilenciadoNex(username)) {
-    const listaNaoLidas = document.getElementById('nex-naolidas');
-    if (listaNaoLidas && listaNaoLidas.contains(card)) {
-      const destino = document.getElementById('nex-geral');
-      if (destino) destino.prepend(card);
-    }
-  }
-}
   // ============================================
 // APAGAR CONVERSA
 // ============================================
 
-function abrirConfirmApagarChatNex(username) {
+  function abrirConfirmApagarChatNex(username) {
   if (!username) return;
-
-  // ⚠️ BLOQUEIO: se fui silenciado por A, NÃO abre o modal
-  if (checarSeFuiSilenciadoNex(username)) {
-    window.mostrarToastNex?.(
-      'Você está silenciado por este usuário.',
-      'erro'
-    );
-    return;
-  }
 
   let modal = document.getElementById('confirmApagarChatNex');
 
@@ -495,17 +219,7 @@ function abrirConfirmApagarChatNex(username) {
 async function apagarChatNex(username) {
   if (!username) return;
 
-  // ⚠️ BLOQUEIO: se fui silenciado por A, NÃO apaga
-  if (checarSeFuiSilenciadoNex(username)) {
-    window.mostrarToastNex?.(
-      'Você está silenciado por este usuário.',
-      'erro'
-    );
-    return;
-  }
-
   window.mostrarToastNex?.('Apagando conversa...', 'info');
-
   try {
     if (window.supabaseClient) {
       try {
@@ -617,8 +331,26 @@ function abrirMidiasCompartilhadasNex(username) {
 
   const midias = [];
 
-  mensagens.forEach((msg) => {
-    if (msg.anexo) {
+// ⚠️ NOVO: Filtro de 12h para o grid de mídias (baseado na visualização)
+const LIMITE_MIDIA_MS = 12 * 60 * 60 * 1000;
+const agora = Date.now();
+
+mensagens.forEach((msg) => {
+  let tempoBase;
+  
+  if (msg.midia_visualizada_em) {
+    tempoBase = new Date(msg.midia_visualizada_em).getTime();
+  } else if (msg.side === 'right') {
+    tempoBase = msg.criado_em ? new Date(msg.criado_em).getTime() : (msg.timestamp || agora);
+  } else {
+    // Se é recebida e não foi visualizada, ainda não expirou (pula a checagem de tempo)
+    tempoBase = agora; 
+  }
+
+  // Pula a mensagem se já passou de 12h
+  if ((agora - tempoBase) > LIMITE_MIDIA_MS) return;
+
+  if (msg.anexo) {
       if (
         msg.anexo.type === 'imagem' ||
         msg.anexo.type === 'image' ||
@@ -1057,12 +789,7 @@ async function abrirChatNex(el) {
 
   desativarSkeletonChatNex();
 
-  // ⚠️ APLICA O BLOQUEIO VISUAL IMEDIATAMENTE
-  //    Se estou silenciado, o .chat-bottom é escondido e o
-  //    card "Você foi silenciado..." aparece no lugar.
-  aplicarSilenciamentoChatNex(usernameReal);
-
-  const estouSilenciado = checarSeFuiSilenciadoNex(usernameReal);
+  const estouSilenciado = false;
 
   if (typeof window.carregarConversaSupabase === 'function') {
     try {
@@ -1089,8 +816,6 @@ async function abrirChatNex(el) {
         console.warn('Falha ao marcar visualizadas:', err)
       );
   }
-
-  atualizarSilenciadoNoCardNex(usernameReal);
 
   renderChat(usernameReal);
 
@@ -1149,29 +874,12 @@ function voltarChatNex() {
   document.body.classList.remove('chat-aberto');
   document.body.classList.remove('chat-open');
 
-  // ⚠️ RESTAURA O BLOCO INFERIOR (que pode ter sido escondido
-  //    pela aplicarSilenciamentoChatNex com display:none)
-  const chatBottom = document.querySelector('.chat-bottom');
-  if (chatBottom) {
-    chatBottom.classList.remove('silenciado');
-    chatBottom.style.display = '';
-  }
-
-  const toastSilenciado = document.getElementById('toastSilenciadoNex');
-  if (toastSilenciado) toastSilenciado.style.display = 'none';
-
-  const iconeEnviar = document.getElementById('iconeEnviarChatNex');
-  if (iconeEnviar) iconeEnviar.style.display = 'block';
-
-  const iconeMudo = document.getElementById('iconeMudoChatNex');
-  if (iconeMudo) iconeMudo.style.display = 'none';
-
-  // Reset defensivo dos inputs e botões
-  const inputChatReset = document.getElementById('chatInput');
-  if (inputChatReset) {
-    inputChatReset.disabled = false;
-    inputChatReset.placeholder = 'Digite uma mensagem...';
-  }
+// Reset defensivo dos inputs e botões
+const inputChatReset = document.getElementById('chatInput');
+if (inputChatReset) {
+  inputChatReset.disabled = false;
+  inputChatReset.placeholder = 'Digite uma mensagem...';
+}
 
   ['btnEnviarChatNex', 'btnAnexoNex', 'micBtn'].forEach((id) => {
     const b = document.getElementById(id);
@@ -1204,10 +912,7 @@ function atualizarNotificacaoTabbarNex() {
     listaNaoLidas.querySelectorAll('.nex-chat')
   );
 
-  const temNaoLidasVisiveis = cardsNaoLidos.some((card) => {
-    const username = card.dataset.chat;
-    return !estaSilenciadoNex(username);
-  });
+  const temNaoLidasVisiveis = cardsNaoLidos.length > 0;
 
   tabNex.classList.toggle('tem-notificacao', temNaoLidasVisiveis);
 }
@@ -1284,11 +989,7 @@ function renderChat(nome) {
 
   area.innerHTML = '';
 
-  // ⚠️ Checa silenciamento UMA VEZ por renderização.
-  //    Usado para ocultar o menu "..." das MINHAS mensagens
-  //    quando estou silenciado por A.
-  const estouSilenciado = checarSeFuiSilenciadoNex(nome);
-
+  const estouSilenciado = false;
   const chaveUnica =
     typeof window.resolverChaveNex === 'function'
       ? window.resolverChaveNex(nome)
@@ -1327,13 +1028,56 @@ function renderChat(nome) {
     });
   }
 
-  msgs.forEach((msg) => {
-    if (msg.deleted && msg.deletedAt) {
-      const passou5s = Date.now() - msg.deletedAt > 5000;
-      if (passou5s) return;
-    }
+  const LIMITE_MIDIA_MS = 12 * 60 * 60 * 1000; // 12 horas
+const agora = Date.now();
 
-    const lado = msg.side === 'right' ? 'right' : 'left';
+msgs.forEach((msg) => {
+  if (msg.deleted && msg.deletedAt) {
+    const passou5s = Date.now() - msg.deletedAt > 5000;
+    if (passou5s) return;
+  }
+
+  const lado = msg.side === 'right' ? 'right' : 'left';
+
+  // ⚠️ NOVA LÓGICA: Expiração baseada na visualização
+  let midiaExpirada = false;
+
+  if (msg.midia_visualizada_em) {
+    // Se já foi visualizada, conta 12h a partir da visualização
+    const tempoVisualizacao = new Date(msg.midia_visualizada_em).getTime();
+    midiaExpirada = (agora - tempoVisualizacao) > LIMITE_MIDIA_MS;
+  } else {
+    // Se AINDA NÃO foi visualizada:
+    if (lado === 'left') {
+      // Se é uma mídia recebida (do outro), marca como visualizada AGORA
+      msg.midia_visualizada_em = new Date().toISOString();
+      midiaExpirada = false;
+
+      // Salva no Supabase (apenas se ainda não salvou nesta sessão)
+      if (msg._supabaseId && !midiasVisualizadasNestaSessao.has(msg._supabaseId)) {
+        midiasVisualizadasNestaSessao.add(msg._supabaseId);
+        
+        if (window.supabaseClient) {
+          window.supabaseClient.from('mensagens')
+            .update({ midia_visualizada_em: msg.midia_visualizada_em })
+            .eq('id', msg._supabaseId)
+            .is('midia_visualizada_em', null)
+            .then(({ error }) => {
+              if (error) console.warn('Erro ao marcar mídia como vista:', error);
+            });
+        }
+      }
+    } else {
+      // Se é uma mídia que EU enviei e a pessoa ainda não viu, conta a partir do envio
+      const tempoMsg = msg.criado_em ? new Date(msg.criado_em).getTime() : (msg.timestamp || agora);
+      midiaExpirada = (agora - tempoMsg) > LIMITE_MIDIA_MS;
+    }
+  }
+
+  // Se for uma mensagem APENAS de mídia (sem texto) e já expirou, some com a bolha toda
+  if (midiaExpirada && !msg.text && (msg.anexo || msg.midias || msg.audio)) {
+    return;
+  }
 
     let nomeExibido;
 
@@ -1412,9 +1156,12 @@ const avatarTexto = ehSvg ? avatarRaw : avatarRaw.slice(0, 2).toUpperCase();
 
     let anexosHTML = '';
 
-    if (typeof window.montarAnexosHTMLNex === 'function') {
-      try {
-        anexosHTML = window.montarAnexosHTMLNex(msg, dataExibida, horaExibida);
+// ⚠️ NOVO: Se a mídia expirou, mostra o aviso em vez da foto
+if (midiaExpirada && (msg.anexo || msg.midias || msg.audio)) {
+  anexosHTML = '<div style="padding:10px; text-align:center; font-size:13px; color:#64748b; font-style:italic; background:rgba(0,0,0,0.05); border-radius:12px;">⏳ Mídia expirada (12h)</div>';
+} else if (typeof window.montarAnexosHTMLNex === 'function') {
+  try {
+    anexosHTML = window.montarAnexosHTMLNex(msg, dataExibida, horaExibida);
       } catch (errAnexo) {
         console.error('❌ Erro ao montar anexo da msg:', msg.id, errAnexo, msg);
         anexosHTML =
@@ -1642,19 +1389,6 @@ lado === 'left'
 
 async function enviarMsgNex() {
   const conversaAtual = Drops.estado.conversaAtual;
-
-  // ⚠️ BLOQUEIO 1: dado real (checagem principal)
-  if (checarSeFuiSilenciadoNex(conversaAtual)) {
-    window.mostrarToastNex?.('Você está silenciado por este usuário.', 'erro');
-    return;
-  }
-
-  // ⚠️ BLOQUEIO 2: defesa em profundidade (classe CSS)
-  const chatBottom = document.querySelector('.chat-bottom');
-  if (chatBottom && chatBottom.classList.contains('silenciado')) {
-    window.mostrarToastNex?.('Você está silenciado por este usuário.', 'erro');
-    return;
-  }
 
   const input = document.getElementById('chatInput');
   const texto = input ? input.value.trim() : '';
@@ -2053,12 +1787,6 @@ async function reenviarMensagemNex(msgId) {
   const conversaAtual = Drops.estado.conversaAtual;
   if (!conversaAtual) return;
 
-  // ⚠️ BLOQUEIO: se fui silenciado por A, NÃO reenvia
-  if (checarSeFuiSilenciadoNex(conversaAtual)) {
-    window.mostrarToastNex?.('Você está silenciado por este usuário.', 'erro');
-    return;
-  }
-
   const lista = conversas[conversaAtual] || [];
   const msgOriginal = lista.find((m) => m.id === msgId);
 
@@ -2263,52 +1991,12 @@ function abrirMenuMsgNex(botao, msgId) {
 
   const lado = msg.side === 'right' ? 'right' : 'left';
 
-  // ⚠️ REGRA DE SILENCIAMENTO NO MENU
-  const fuiSilenciado = checarSeFuiSilenciadoNex(conversaAtual);
-
-  // Se fui silenciado E a mensagem é minha → nem abre o menu
-  // (o renderChat já não renderiza o botão ⋮, mas defensivamente
-  // bloqueia aqui também)
-  if (fuiSilenciado && lado === 'right') {
-    window.mostrarToastNex?.('Você está silenciado por este usuário.', 'erro');
-    fecharMenuMsgNex();
-    return;
-  }
-
-  // Prevenção de XSS no atributo inline
-  const nomeExibido = escapeHTML(msg.nome || 'Usuário')
-    .replace(/'/g, "\\'")
-    .replace(/"/g, '&quot;');
-  const idMensagem = msg._supabaseId || msg.id;
-
-  // ⚠️ Se fui silenciado E a mensagem é dela → só "Denunciar"
-  if (fuiSilenciado && lado === 'left') {
-    menu.innerHTML = `
-      <button type="button" class="danger" onclick="event.stopPropagation(); window.abrirModalDenunciaNex('${nomeExibido}', '${conversaAtual}', '${idMensagem}'); window.fecharMenuMsgNex();" style="display:flex; align-items:center; gap:10px; color: #f59e0b;">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true">
-          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
-          <line x1="12" y1="9" x2="12" y2="13"></line>
-          <line x1="12" y1="17" x2="12.01" y2="17"></line>
-        </svg>
-        Denunciar
-      </button>
-      <button type="button" class="cancelar" onclick="fecharMenuMsgNex()">Cancelar</button>
-    `;
-
-    menu.style.display = 'flex';
-    menu.style.visibility = 'visible';
-    menu.style.opacity = '1';
-    menu.style.pointerEvents = 'auto';
-    menu.style.left = '50%';
-    menu.style.top = '50%';
-    menu.style.transform = 'translate(-50%, -50%)';
-    return;
-  }
-
-  // ============================================
-  // MENU NORMAL (sem silenciamento)
-  // ============================================
-
+// Prevenção de XSS no atributo inline
+const nomeExibido = escapeHTML(msg.nome || 'Usuário')
+  .replace(/'/g, "\\'")
+  .replace(/"/g, '&quot;');
+const idMensagem = msg._supabaseId || msg.id;
+  
   menu.innerHTML =
     lado === 'left'
       ? `
@@ -2386,12 +2074,7 @@ function fecharMenuMsgNex() {
 function acaoResponderNex() {
   if (!mensagemSelecionadaNex) return;
 
-  // ⚠️ BLOQUEIO: se fui silenciado, não pode responder
-  if (checarSeFuiSilenciadoNex(Drops.estado.conversaAtual)) {
-    window.mostrarToastNex?.('Você está silenciado por este usuário.', 'erro');
-    fecharMenuMsgNex();
-    return;
-  }
+  
 
   respostaSelecionadaNex = mensagemSelecionadaNex;
   mostrarPreviewRespostaNex();
@@ -2400,13 +2083,6 @@ function acaoResponderNex() {
 
 function acaoReeditarNex() {
   if (!mensagemSelecionadaNex) return;
-
-  // ⚠️ BLOQUEIO: se fui silenciado, não pode reeditar
-  if (checarSeFuiSilenciadoNex(Drops.estado.conversaAtual)) {
-    window.mostrarToastNex?.('Você está silenciado por este usuário.', 'erro');
-    fecharMenuMsgNex();
-    return;
-  }
 
   const msg = mensagemSelecionadaNex;
   const temTexto = typeof msg.text === 'string' && msg.text.trim().length > 0;
@@ -2423,13 +2099,6 @@ function acaoReeditarNex() {
 function acaoApagarPraMimNex() {
   if (!mensagemSelecionadaNex) return;
 
-  // ⚠️ BLOQUEIO: se fui silenciado, não pode apagar
-  if (checarSeFuiSilenciadoNex(Drops.estado.conversaAtual)) {
-    window.mostrarToastNex?.('Você está silenciado por este usuário.', 'erro');
-    fecharMenuMsgNex();
-    return;
-  }
-
   mensagemParaApagarNex = mensagemSelecionadaNex;
   const modal = document.getElementById('confirmDeleteMeModalNex');
   if (!modal) return;
@@ -2439,13 +2108,6 @@ function acaoApagarPraMimNex() {
 
 function acaoApagarMsgNex() {
   if (!mensagemSelecionadaNex) return;
-
-  // ⚠️ BLOQUEIO: se fui silenciado, não pode apagar
-  if (checarSeFuiSilenciadoNex(Drops.estado.conversaAtual)) {
-    window.mostrarToastNex?.('Você está silenciado por este usuário.', 'erro');
-    fecharMenuMsgNex();
-    return;
-  }
 
   mensagemParaApagarNex = mensagemSelecionadaNex;
   const modal = document.getElementById('confirmDeleteModalNex');
@@ -2462,12 +2124,6 @@ function acaoApagarMsgNex() {
 async function confirmarApagarPraMimNex() {
   if (!mensagemParaApagarNex) return;
 
-  // ⚠️ DEFESA EM PROFUNDIDADE: se fui silenciado, NÃO apaga
-  if (checarSeFuiSilenciadoNex(Drops.estado.conversaAtual)) {
-    window.mostrarToastNex?.('Você está silenciado por este usuário.', 'erro');
-    fecharConfirmDeleteMeNex();
-    return;
-  }
 
   const msg = mensagemParaApagarNex;
   const idMsg = typeof msg === 'string' ? msg : msg.id;
@@ -2501,13 +2157,6 @@ function fecharConfirmDeleteNex() {
 
 async function confirmarApagarMsgNex() {
   if (!mensagemParaApagarNex) return;
-
-  // ⚠️ DEFESA EM PROFUNDIDADE
-  if (checarSeFuiSilenciadoNex(Drops.estado.conversaAtual)) {
-    window.mostrarToastNex?.('Você está silenciado por este usuário.', 'erro');
-    fecharConfirmDeleteNex();
-    return;
-  }
 
   const msg = mensagemParaApagarNex;
   const nomePessoa = msg.nome || 'usuário';
@@ -2582,13 +2231,6 @@ function atualizarBotaoEdicaoNex() {
 
 async function concluirEdicaoNex() {
   if (!mensagemEmEdicaoNex) return;
-
-  // ⚠️ DEFESA EM PROFUNDIDADE
-  if (checarSeFuiSilenciadoNex(Drops.estado.conversaAtual)) {
-    window.mostrarToastNex?.('Você está silenciado por este usuário.', 'erro');
-    fecharModalEdicaoNex();
-    return;
-  }
 
   const input = document.getElementById('editarMsgInputNex');
   if (!input) return;
@@ -2869,13 +2511,9 @@ function irParaProximaRespostaNex(originalId, ordemAtual) {
     }
   };
 
-  window.estaSilenciadoNex = estaSilenciadoNex;
-  window.alternarSilenciarChatNex = alternarSilenciarChatNex;
   window.abrirMidiasCompartilhadasNex = abrirMidiasCompartilhadasNex;
-  window.apagarChatNex = apagarChatNex;
-  window.atualizarSilenciadoNoCardNex = atualizarSilenciadoNoCardNex;
-  window.checarSeFuiSilenciadoNex = checarSeFuiSilenciadoNex;
-
+window.apagarChatNex = apagarChatNex;
+  
   window.buscarStatusNex = async function (username) {
     if (!username || !window.supabaseClient) return false;
     try {

@@ -63,7 +63,7 @@
 </button>
 
 <div class="toast-expira-nex" id="toastExpiraNex">
-  ⏳ Esta mídia expira em 24h. Salve na galeria se quiser guardar.
+  ⏳ Esta mídia expira em 12h. Salve na galeria se quiser guardar.
 </div>
 
       ${mostrarContador
