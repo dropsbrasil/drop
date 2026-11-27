@@ -1,0 +1,2123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#050b18">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./assets/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Drops">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Drops</title>
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://appdrop.com.br/">
+  <meta property="og:title" content="Drop — Uma nova forma de se conectar está dando os primeiros passos! 🚀">
+  <meta property="og:description" content="Descubra o que acontece perto de você, sem precisar seguir ninguém.">
+  <meta property="og:image" content="https://appdrop.com.br/assets/icon-512.png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Drop">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Drop — Uma nova forma de se conectar está dando os primeiros passos! 🚀">
+  <meta name="twitter:description" content="Descubra o que acontece perto de você, sem precisar seguir ninguém.">
+  <meta name="twitter:image" content="https://appdrop.com.br/assets/icon-512.png">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./css/00-base.css">
+<link rel="stylesheet" href="./css/01-topbar.css">
+  <link rel="stylesheet" href="./css/02-mydrops.css">
+  <link rel="stylesheet" href="./css/03-nearby.css">
+  <link rel="stylesheet" href="./css/04-nex.css">
+  <link rel="stylesheet" href="./css/05-chat.css">
+  <link rel="stylesheet" href="./css/06-msg.css">
+  <link rel="stylesheet" href="./css/07-viewer.css">
+  <link rel="stylesheet" href="./css/08-perfil.css">
+  <link rel="stylesheet" href="./css/09-conectados.css">
+  <link rel="stylesheet" href="./css/10-nearby-viewer.css">
+  <link rel="stylesheet" href="./css/11-mydrops-viewer.css">
+  <link rel="stylesheet" href="./css/12-editor.css">
+  <link rel="stylesheet" href="./css/13-modais.css">
+  <link rel="stylesheet" href="./css/14-utils.css">
+  <link rel="stylesheet" href="./css/15-mural.css">
+  <link rel="stylesheet" href="./css/16-notas.css">
+  <link rel="stylesheet" href="./css/17-foto.css">
+  <link rel="stylesheet" href="./css/18-video.css">
+  <link rel="stylesheet" href="./css/19-tutorial.css">
+        <link rel="stylesheet" href="./css/20-onboarding-viewers.css">
+
+<style>
+    /* ============================================
+   🎬 PLAYER CUSTOMIZADO NEX (FASE 2)
+============================================ */
+.player-custom-nex {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  background: #000 !important;
+  overflow: hidden !important;
+  z-index: 10 !important;
+}
+
+.player-custom-nex video {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important; /* ⚠️ Preenche toda a tela */
+  display: block !important;
+}
+    
+/* Camada para bloquear toque acidental no vídeo */
+.player-touch-area-nex {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 15 !important; 
+  /* ⚠️ Permite que o gesto de arrastar passe por cima dele */
+  touch-action: pan-x pan-y !important; 
+  pointer-events: auto !important;
+}
+
+/* Controles Inferiores */
+.controles-inferiores-nex {
+  position: absolute !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  padding: 20px 16px !important;
+  z-index: 999 !important; /* Fica acima de tudo */
+  background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 100%) !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+}
+
+/* Botão Mute/Som */
+.btn-mute-custom-nex {
+  position: absolute !important;
+  top: 12px !important;
+  right: 12px !important;
+  z-index: 999 !important; /* Fica acima de tudo */
+  pointer-events: auto !important;
+}
+
+  /* Área de toque do vídeo (para play/pause) */
+  .player-touch-area-nex {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+  }
+
+  /* Botão Mute/Som (Canto Superior Direito) */
+  .btn-mute-custom-nex {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 20;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+  }
+
+  /* Controles Inferiores */
+  .controles-inferiores-nex {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 20px 16px;
+    z-index: 20;
+    background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 100%);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    pointer-events: none;
+  }
+
+  /* Botão Play/Pause (Início da barra) */
+  .btn-play-pause-custom-nex {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    pointer-events: auto;
+    flex-shrink: 0;
+  }
+  .btn-play-pause-custom-nex svg { width: 18px; height: 18px; fill: currentColor; margin-left: 2px; }
+
+  /* Barra de Tempo */
+  .barra-tempo-custom-nex {
+    flex: 1;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    pointer-events: auto;
+  }
+  .barra-tempo-fundo-nex {
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 2px;
+    position: relative;
+    overflow: hidden;
+  }
+  .barra-tempo-progresso-nex {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    background: #ffffff;
+    width: 0%;
+    border-radius: 2px;
+  }
+  .tempo-texto-nex {
+    font-size: 11px;
+    font-weight: 600;
+    color: #cbd5e1;
+    white-space: nowrap;
+    flex-shrink: 0;
+    pointer-events: none;
+    font-variant-numeric: tabular-nums;
+  }
+    
+
+  /* ============================================
+     SKELETON DE CARREGAMENTO DO CHAT
+       Ativado enquanto nome/bio/avatar/status
+       ainda não chegaram do Supabase.
+    ============================================ */
+
+    #chatName.is-loading,
+    #chatBio.is-loading,
+    #chatStatus.is-loading {
+      color: transparent !important;
+      background: rgba(15, 23, 42, 0.15);
+      border-radius: 6px;
+      display: inline-block;
+      min-width: 90px;
+      min-height: 16px;
+      animation: chatPulseNex 1.2s ease-in-out infinite;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    #chatName.is-loading {
+      min-width: 120px;
+      min-height: 18px;
+    }
+
+    #chatBio.is-loading {
+      min-width: 160px;
+      min-height: 14px;
+    }
+
+    #chatStatus.is-loading {
+  min-width: 50px !important;
+  max-width: 50px !important;
+  min-height: 14px !important;
+  overflow: hidden !important;
+  white-space: nowrap !important;
+    }
+
+    @keyframes chatPulseNex {
+      0%   { opacity: 1; }
+      50%  { opacity: 0.35; }
+      100% { opacity: 1; }
+    }
+
+    /* Avatar com borda girando AZUL -> ROXO */
+    #chatAvatar.is-loading {
+      position: relative;
+      overflow: visible;
+      background: #1e293b;
+      border-color: transparent !important;
+      color: transparent !important;
+    }
+
+    #chatAvatar.is-loading::before {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      background: conic-gradient(
+        from 0deg,
+        #2563eb 0deg,
+        #8b5cf6 180deg,
+        #2563eb 360deg
+      );
+      animation: chatAvatarSpinNex 1s linear infinite;
+      z-index: -1;
+    }
+
+          @keyframes chatAvatarSpinNex {
+    to { transform: rotate(360deg); }
+  }
+
+  /* ============================================
+     BOTÃO DE ATUALIZAR O NEARBY
+  ============================================ */
+  .btn-atualizar-nearby-nex {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(37, 99, 235, 0.15);
+    color: #60a5fa;
+    border: 1px solid rgba(37, 99, 235, 0.3);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+  }
+
+  .btn-atualizar-nearby-nex:active {
+    transform: scale(0.95);
+  }
+
+  .btn-atualizar-nearby-nex:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .btn-atualizar-nearby-nex .girando {
+    animation: girarAtualizarNex 0.8s linear infinite;
+  }
+
+  @keyframes girarAtualizarNex {
+    100% { transform: rotate(360deg); }
+  }
+</style> 
+</head>
+<body>
+
+<!-- ============================================
+     🛡️ ESCUDO DE CARREGAMENTO (ANTI-TELA BRANCA)
+============================================ -->
+<div id="bootProtectionNex" style="position: fixed; inset: 0; background: #050b18; z-index: 9999999; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; transition: opacity 0.3s ease;">
+  <div style="width: 44px; height: 44px; border: 4px solid rgba(37,99,235,0.2); border-top-color: #2563eb; border-radius: 50%; animation: spinBootNex 1s linear infinite; margin-bottom: 20px;"></div>
+  <div style="font-size: 14px; font-weight: 700; color: #94a3b8; letter-spacing: 0.5px;">Sincronizando seu Drops...</div>
+  
+  <div id="bootAjudaNex" style="display: none; margin-top: 24px; text-align: center; animation: fadeInBootNex 0.4s ease;">
+    <p style="font-size: 13px; color: #94a3b8; margin-bottom: 12px;">Está demorando mais que o normal.</p>
+    <button onclick="localStorage.clear(); sessionStorage.clear(); window.location.reload(true);" style="background: #2563eb; color: #fff; border: none; padding: 12px 24px; border-radius: 10px; font-weight: 800; font-size: 14px; cursor: pointer; box-shadow: 0 4px 12px rgba(37,99,235,0.3);">
+      Recarregar App
+    </button>
+  </div>
+</div>
+
+<style>
+  @keyframes spinBootNex { 100% { transform: rotate(360deg); } }
+  @keyframes fadeInBootNex { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+
+<script>
+  // Se em 8 segundos o app não sumir com essa tela, mostra o botão de ajuda
+  setTimeout(function() {
+    var ajuda = document.getElementById('bootAjudaNex');
+    if (ajuda) ajuda.style.display = 'block';
+  }, 8000);
+</script>
+
+<!-- ============================================
+     TELA: MY DROPS
+============================================ -->
+  
+  <section id="mydrops" class="screen active">
+  <div class="app-topbar mydrops-topbar">
+    <div class="app-topbar-text">
+     <h1>Meu Perfil</h1>
+     <p>Seu mundo começa aqui</p>
+    </div>
+  <button type="button" class="btn-menu-global" onclick="abrirPainelControleNex()" aria-label="Abrir menu">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="22" height="22" aria-hidden="true">
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </button>
+</div>
+
+<div class="mydrops-cover" id="mydropsCover">
+  <div class="aviso-novo-perfil" id="avisoNovoPerfilNex" style="display: none;">
+  <div class="aviso-icone-seta">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true">
+      <line x1="12" y1="19" x2="12" y2="5"></line>
+      <polyline points="5 12 12 5 19 12"></polyline>
+    </svg>
+  </div>
+  <div class="aviso-texto">
+    Toque no <strong>menu (☰)</strong> para editar o perfil.
+  </div>
+  </div>
+</div>
+  
+  <div class="mydrops-profile-card">
+    <div class="mydrops-main-info">
+      <div class="mydrops-avatar-wrap">
+  <div class="mydrops-avatar" id="mydropsAvatarEl"></div>
+      </div>
+      <div class="mydrops-name-wrap">
+        <h2 id="mydropsNomeUsuario">Carregando...</h2>
+        <p id="mydropsUsername">@carregando</p>
+      </div>
+    </div>
+
+    <div class="mydrops-stats">
+      <div class="mydrops-stat">
+        <span class="mydrops-stat-icon">👣</span>
+        <strong id="mydropsVisitasContador">0</strong>
+        <small>Visitas</small>
+      </div>
+      <div class="mydrops-stat">
+        <span class="mydrops-stat-icon">❤️</span>
+        <strong id="mydropsInteracoesContador">0</strong>
+        <small>Interações</small>
+      </div>
+      <div class="mydrops-stat">
+        <span class="mydrops-stat-icon">👑</span>
+        <strong id="mydropsAdeptosContador">0</strong>
+        <small>Adeptos</small>
+      </div>
+    </div>
+
+    <div class="perfil-bio mydrops-bio" id="mydropsBioEl">Sem bio ainda.</div>
+
+    <button type="button" class="mydrops-mural-card" id="btnAbrirMuralNex" onclick="abrirMuralNex()">
+      <span class="mydrops-mural-card-icone">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true">
+    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+    <path d="M16.5 7.5l-8 8-3 1 1-3 8-8a1.414 1.414 0 0 1 2 2z"></path>
+  </svg>
+      </span>
+      <span class="mydrops-mural-card-texto">
+        <strong>Mural</strong>
+        <small>Escreva, desenhe, cole</small>
+        <span class="mural-capsula-contador-nex" id="muralCapsulaMeuNex">
+          <span class="mural-capsula-numero">0</span>
+          <span class="mural-capsula-texto">pessoas deixaram sua marca</span>
+        </span>
+      </span>
+      <!-- Seta removida -->
+    </button>
+
+    <div class="mydrops-mural" style="display: none;">
+      <div class="mydrops-weather-fixed">
+        <div class="weather-location" id="weatherLocation">Carregando endereço…</div>
+      </div>
+    </div>
+
+    <div class="mydrops-tabs">
+  <button type="button" class="mydrops-tab active" data-tab="drops" style="display: flex; align-items: center; justify-content: center; gap: 10px;">
+    <svg class="icone-drops-tab" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" style="width: 28px; height: 28px; flex-shrink: 0;">
+      <defs>
+        <linearGradient id="dropTabGradEscuro" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#1e3a8a" />
+          <stop offset="100%" stop-color="#0f172a" />
+        </linearGradient>
+        <linearGradient id="dropTabGradRoyal" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#3b82f6" />
+          <stop offset="100%" stop-color="#1d4ed8" />
+        </linearGradient>
+        <linearGradient id="dropTabGradCiano" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#00d2ff" />
+          <stop offset="100%" stop-color="#0033cc" />
+        </linearGradient>
+        <linearGradient id="dropTabBrilho" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="rgba(255,255,255,0.6)" />
+          <stop offset="35%" stop-color="rgba(255,255,255,0)" />
+        </linearGradient>
+      </defs>
+      <g transform="translate(25, -5) rotate(15 30 40)">
+        <rect x="10" y="15" width="45" height="62" rx="6" fill="url(#dropTabGradEscuro)" />
+        <rect x="10" y="15" width="45" height="62" rx="6" fill="none" stroke="#ffffff" stroke-width="2" />
+      </g>
+      <g transform="translate(10, 5) rotate(5 30 40)">
+        <rect x="10" y="15" width="45" height="62" rx="6" fill="url(#dropTabGradRoyal)" />
+        <rect x="10" y="15" width="45" height="62" rx="6" fill="none" stroke="#ffffff" stroke-width="2" />
+      </g>
+      <g transform="translate(0, 15) rotate(-10 30 40)">
+        <rect x="10" y="15" width="45" height="62" rx="6" fill="url(#dropTabGradCiano)" />
+        <rect x="10" y="15" width="45" height="62" rx="6" fill="none" stroke="#ffffff" stroke-width="2" />
+        <path d="M 16 15 L 49 15 L 49 35 L 16 35 Z" fill="url(#dropTabBrilho)" />
+      </g>
+    </svg>
+    Drops
+  </button>
+  
+  <button type="button" class="mydrops-tab" data-tab="conectados" style="display: flex; align-items: center; justify-content: center; gap: 10px;">
+    <svg class="amigos" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: 22px; height: 22px; flex-shrink: 0;">
+      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+      <circle cx="9" cy="7" r="4"></circle>
+      <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+      <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+    </svg>
+    Amigos
+  </button>
+    </div>
+
+    <div class="mydrops-tab-panel active" data-panel="drops">
+      <div class="mydrops-divisor-titulo">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mydrops-divisor-img" style="color: #2f8cff;" aria-hidden="true">
+    <circle cx="12" cy="12" r="10"></circle>
+    <line x1="12" y1="8" x2="12" y2="16"></line>
+    <line x1="8" y1="12" x2="16" y2="12"></line>
+  </svg>
+  <span class="mydrops-divisor-texto">CRIAR</span>
+      </div>
+
+      <div class="mydrops-action-row">
+        <button type="button" class="mydrops-action-btn" id="btnDropsMyDropsNex" style="display: flex; align-items: center; justify-content: center; gap: 6px;">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true">
+    <path d="M12 20h9"></path>
+    <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+  </svg>
+  Notas
+        </button>
+        <button type="button" class="mydrops-action-btn" id="btnFotoDropsMyDropsNex" style="display: flex; align-items: center; justify-content: center; gap: 6px;">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true">
+    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+    <circle cx="12" cy="13" r="4"></circle>
+  </svg>
+  Foto
+        </button>
+        <button type="button" class="mydrops-action-btn" id="btnVideoDropsMyDropsNex" style="display: flex; align-items: center; justify-content: center; gap: 6px;">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true">
+    <polygon points="23 7 16 12 23 17 23 7"></polygon>
+    <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+  </svg>
+  Vídeo
+        </button>
+      </div>
+
+      <div class="mydrops-divisor-titulo">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mydrops-divisor-img" style="color: #2f8cff;" aria-hidden="true">
+    <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+    <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+    <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+    <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+  </svg>
+  <span class="mydrops-divisor-texto">PUBLICAÇÕES</span>
+      </div>
+
+      <div class="mydrops-grid"></div>
+    </div>
+
+    <div class="mydrops-tab-panel" data-panel="conectados">
+  
+  <!-- Sub-abas de Amigos -->
+  <div class="tabs-amigos-nex">
+    <button type="button" class="tab-btn-amigos active" onclick="mudarAbaAmigosNex('lista')">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+      Meus Amigos
+    </button>
+    <button type="button" class="tab-btn-amigos" onclick="mudarAbaAmigosNex('buscar')">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      Buscar Perfil
+    </button>
+  </div>
+
+  <!-- Conteúdo: Lista de Amigos -->
+  <div id="aba-amigos-lista" class="tab-content-amigos active">
+    <div id="listaConectadosMyDropsNex"></div>
+  </div>
+
+  <!-- Conteúdo: Buscar Perfil -->
+  <div id="aba-amigos-buscar" class="tab-content-amigos">
+    
+    <!-- Botão Meu QR Code -->
+    <button type="button" class="btn-meu-qr-nex" onclick="abrirMeuQrCodeNex()">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+      Mostrar meu QR Code
+    </button>
+
+    <!-- Barra de Busca + Leitor QR -->
+    <div class="search-row-nex">
+      <div class="search-input-wrap-nex">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input type="text" id="inputBuscaAmigoNex" placeholder="Buscar por @username..." oninput="buscarUsuarioNex()">
+      </div>
+      <button type="button" class="btn-qr-read-nex" onclick="abrirLeitorQrCodeNex()" title="Ler QR Code">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="24" height="24"><path d="M3 7V5a2 2 0 0 1 2-2h2m10 0h2a2 2 0 0 1 2 2v2m0 10v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"></path><rect x="7" y="7" width="10" height="10" rx="1"></rect></svg>
+      </button>
+    </div>
+
+    <!-- Resultado da busca vai aparecer aqui -->
+    <div id="resultadoBuscaAmigoNex" style="margin-top: 16px;"></div>
+
+  </div>
+    </div>
+  </div>
+</section>
+
+  <!-- ============================================
+     TELA: NEARBY
+============================================ -->
+<section id="nearby" class="screen">
+  <div class="app-topbar">
+    <div class="app-topbar-text">
+      <h1>Nearby</h1>
+      <p>Seu feed para explorar ao seu redor</p>
+    </div>
+      <button type="button" class="btn-menu-global" onclick="abrirPainelControleNex()" aria-label="Abrir menu">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="22" height="22" aria-hidden="true">
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </button>
+</div>
+
+<div class="nearby-feed-title">
+  <span>Publicações dos seus amigos</span>
+  <button type="button" class="btn-atualizar-nearby-nex" id="btnAtualizarNearbyNex" onclick="forcarAtualizacaoNearbyNex()">
+    <svg id="iconeAtualizarNearbyNex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true">
+      <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/>
+      <path d="M21 3v5h-5"/>
+    </svg>
+    Mais recentes
+  </button>
+</div>
+
+  <div class="nearby-stories">
+    <div class="story-card my-story" id="btnMinhasPublicacoesNearby">
+  <div class="story-bg"></div>
+  <div class="story-avatar" style="display: flex; align-items: center; justify-content: center;">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true">
+      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+      <circle cx="12" cy="7" r="4"></circle>
+    </svg>
+  </div>
+  <h4>Minhas publicações</h4>
+    </div>
+  </div>
+
+  <div class="nearby-divider">
+    <span>Nearby</span>
+    <div class="line"></div>
+  </div>
+
+  <div class="nearby-grid"></div>
+</section>
+
+<!-- ============================================
+     TELA: NEX
+============================================ -->
+<section id="nex" class="screen">
+  <div class="nex-wrap">
+    <div class="app-topbar">
+      <div class="app-topbar-text">
+        <h1>NEX</h1>
+        <p>Seu novo jeito de Conversar</p>
+      </div>
+      <button type="button" class="btn-menu-global" onclick="abrirPainelControleNex()" aria-label="Abrir menu">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="22" height="22" aria-hidden="true">
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </button>
+</div>
+
+<div class="nex-tabs">
+      <button type="button" class="nex-tab active-nex-tab" data-tab="naolidas" onclick="abrirNexTab('naolidas')">Não lidas</button>
+      <button type="button" class="nex-tab" data-tab="geral" onclick="abrirNexTab('geral')">Geral</button>
+      <button type="button" class="nex-tab" data-tab="conectados" onclick="abrirNexTab('conectados')">Amigos</button>
+    </div>
+
+    <div id="nex-naolidas" class="nex-page active-nex-page"></div>
+    <div id="nex-geral" class="nex-page"></div>
+    <div id="nex-conectados" class="nex-page"></div>
+  </div>
+</section>
+
+<!-- ============================================
+     TELA: CHAT NEX
+============================================ -->
+<section id="chatNex" class="screen">
+  <div class="chat-top">
+    <div class="chat-top-main">
+  <div class="chat-user-left">
+    <div class="chat-avatar" id="chatAvatar"></div>
+    <div class="chat-user-meta">
+      <h3 id="chatName"></h3>
+      <p id="chatBio"></p>
+    </div>
+  </div>
+  <div class="chat-user-status-wrap" style="flex-direction: row; align-items: center; gap: 12px;">
+  <div class="chat-user-status" id="chatStatus"></div>
+  
+  <!-- ⚠️ BOTÃO 3 PONTINHOS NOVO -->
+  <button type="button" id="chatMenuBtnNex" class="chat-menu-btn" aria-label="Menu da conversa" onclick="window.toggleMenuChatNex()">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="24" height="24">
+      <circle cx="12" cy="12" r="1.5"></circle>
+      <circle cx="12" cy="5" r="1.5"></circle>
+      <circle cx="12" cy="19" r="1.5"></circle>
+    </svg>
+  </button>
+
+  <button type="button" class="chat-back-btn" onclick="voltarChatNex()">Fechar</button>
+  </div>
+    </div>
+  </div>
+
+  <div id="chatMsgs" class="chat-body"></div>
+
+<div class="chat-bottom">
+    <textarea id="chatInput" placeholder="Digite uma mensagem..." style="resize:none;"></textarea>
+    <div class="chat-actions">
+      <button id="micBtn" class="chat-action-btn" type="button" onclick="toggleGravacaoAudioNex()" aria-label="Gravar áudio">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" aria-hidden="true">
+    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+    <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+    <line x1="12" y1="19" x2="12" y2="23"></line>
+    <line x1="8" y1="23" x2="16" y2="23"></line>
+  </svg>
+      </button>
+      <button id="btnAnexoNex" class="chat-action-btn btn-anexo" type="button" onclick="toggleMenuAnexoNex()" aria-label="Anexar">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" aria-hidden="true">
+    <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path>
+  </svg>
+      </button>
+      <button class="send-btn" type="button" id="btnEnviarChatNex" onclick="enviarMsgNex()" aria-label="Enviar mensagem">
+  <svg id="iconeEnviarChatNex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" aria-hidden="true">
+    <line x1="22" y1="2" x2="11" y2="13"></line>
+    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+  </svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="audioRecorderNex">
+    <div id="audioTempoNex">00:00</div>
+    <div class="audio-meter"><div id="audioProgressNex" class="audio-meter-fill"></div></div>
+  </div>
+
+  <div id="previewStackNex">
+    <div id="previewRespostaNex"></div>
+    <div id="previewMidiasNex"></div>
+    <div id="previewLocalizacaoNex"></div>
+    <div id="audioInlineNex"></div>
+  </div>
+
+  <!-- (Modal do Álbum removido) -->
+
+  <div id="menuAnexoNex" class="menu-anexo">
+    <button type="button" class="anexo-item" onclick="abrirCameraMenuNex()">
+  <span class="anexo-item-icone">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="22" height="22" aria-hidden="true">
+      <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+      <circle cx="12" cy="13" r="4"></circle>
+    </svg>
+  </span>
+  <div><b>Câmeras</b><small>Foto / vídeo</small></div>
+    </button>
+    <button type="button" class="anexo-item" onclick="abrirAnexoNex('localizacao')">
+  <span class="anexo-item-icone">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="22" height="22" aria-hidden="true">
+      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+      <circle cx="12" cy="10" r="3"></circle>
+    </svg>
+  </span>
+  <div><b>Localização</b><small>Enviar rota</small></div>
+    </button>
+    <button type="button" class="anexo-item" onclick="abrirAnexoNex('docs')">
+  <span class="anexo-item-icone">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="22" height="22" aria-hidden="true">
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+      <polyline points="14 2 14 8 20 8"></polyline>
+      <line x1="16" y1="13" x2="8" y2="13"></line>
+      <line x1="16" y1="17" x2="8" y2="17"></line>
+    </svg>
+  </span>
+  <div><b>Docs</b><small>Documento PDF</small></div>
+    </button>
+<button type="button" class="anexo-item" onclick="abrirMidiasNex()">
+  <span class="anexo-item-icone">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="22" height="22" aria-hidden="true">
+      <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+      <circle cx="8.5" cy="8.5" r="1.5"></circle>
+      <polyline points="21 15 16 10 5 21"></polyline>
+    </svg>
+  </span>
+  <div><b>Mídias</b><small>Foto / vídeo múltiplos</small></div>
+</button>
+  </div>
+
+  <div id="menuCameraLateralNex" class="menu-camera-modal">
+  <button type="button" class="camera-item foto" onclick="abrirCameraFotoNex()">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" aria-hidden="true">
+      <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+      <circle cx="12" cy="13" r="4"></circle>
+    </svg>
+    <span>Foto</span>
+  </button>
+
+  <button type="button" class="camera-item video" onclick="abrirCameraVideoNex()">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" aria-hidden="true">
+      <polygon points="23 7 16 12 23 17 23 7"></polygon>
+      <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+    </svg>
+    <span>Vídeo</span>
+  </button>
+  </div>
+
+  <input type="file" id="inputCameraFotoNex" accept="image/*" capture="environment" hidden>
+  <input type="file" id="inputCameraVideoNex" accept="video/*" capture="environment" hidden>
+  <input type="file" id="inputDocsNex" accept="application/pdf,.pdf" hidden>
+  <!-- (Input do Álbum removido) -->
+  <input type="file" id="inputMidiasNex" accept="image/*,video/*" multiple hidden>
+</section>
+
+<!-- ============================================
+     TELA: PERFIL VISITADO
+============================================ -->
+<section id="perfilVisitadoNex" class="screen">
+  <div class="perfil-hero">
+    <div class="perfil-capa" id="perfilCapaNex"></div>
+    <button type="button" class="perfil-btn-bloquear" id="btnBloquearPerfilNex" style="display: flex; align-items: center; gap: 6px;">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true">
+    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+  </svg>
+  Bloquear
+    </button>
+    <button type="button" class="perfil-btn-sair-lateral" onclick="voltarPerfilVisitadoNex()">Voltar</button>
+  </div>
+
+  <div class="perfil-header">
+  <div class="perfil-avatar" id="perfilAvatarNex"></div>
+  <div class="perfil-nome-area">
+    <h2 id="perfilNomeNex"></h2>
+    <p id="perfilUsernameNex" class="perfil-username"></p>
+  </div>
+  </div>
+
+  <div class="perfil-bio" id="perfilBioNex"></div>
+
+  <button type="button" class="perfil-mural-card" id="perfilMuralBtnNex">
+    <span class="perfil-mural-card-icone">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="24" height="24" aria-hidden="true">
+    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+    <path d="M16.5 7.5l-8 8-3 1 1-3 8-8a1.414 1.414 0 0 1 2 2z"></path>
+  </svg>
+    </span>
+    <span class="perfil-mural-card-texto">
+      <strong>Mural</strong>
+      <small>Escreva, desenhe, cole</small>
+      <span class="mural-capsula-contador-nex" id="muralCapsulaVisitadoNex">
+        <span class="mural-capsula-numero">0</span>
+        <span class="mural-capsula-texto">pessoas deixaram sua marca</span>
+      </span>
+    </span>
+  </button>
+
+  <div class="perfil-social">
+    <button type="button"><img src="./assets/instagram.png" alt="Instagram"></button>
+    <button type="button"><img src="./assets/tiktok.png" alt="TikTok"></button>
+    <button type="button"><img src="./assets/whatsapp.png" alt="WhatsApp"></button>
+  </div>
+
+ <!-- ⚠️ BLOQUEIO SECRET MODE -->
+<div id="bloqueioSecretPerfilNex" style="display: none; text-align: center; padding: 20px 16px; background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; margin: 18px 14px;">
+  <div style="width: 60px; height: 60px; background: rgba(37,99,235,0.15); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; color: #60a5fa;">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="30" height="30"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+  </div>
+  <h3 style="font-size: 18px; font-weight: 900; color: #fff; margin-bottom: 6px;">Este perfil é privado</h3>
+  <p style="font-size: 13px; color: #94a3b8; margin-bottom: 16px; line-height: 1.4;">Adicione aos amigos ou solicite acesso para ver as publicações.</p>
+  
+  <button type="button" id="btnSolicitarAcessoPerfilNex" onclick="solicitarAcessoPerfilNex()" style="width: 100%; height: 48px; background: #2563eb; color: #fff; border: none; border-radius: 14px; font-weight: 800; font-size: 15px; cursor: pointer; box-shadow: 0 8px 20px rgba(37,99,235,0.3);">
+    Solicitar Acesso
+  </button>
+  <div id="avisoSolicitacaoPendenteNex" style="display: none; margin-top: 12px; color: #fbbf24; font-size: 13px; font-weight: 700;">
+    ⏳ Solicitação pendente...
+  </div>
+</div>
+
+<div class="perfil-acoes" id="perfilAcoesNex">
+<button type="button" class="btn-conectar-perfil" id="btnConectarPerfilNex">Adicionar aos amigos</button>
+  <button type="button" class="btn-nex-perfil" id="btnAbrirChatPerfilNex" onclick="abrirChatDiretoPerfilNex()" style="display: flex; align-items: center; justify-content: center; gap: 6px;">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true">
+    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+  </svg>
+    NEX
+    </button>
+  </div>
+
+  <div id="conteudoPrivadoPerfilNex">
+    <div class="perfil-drops-titulo">
+      <svg class="icone-cartoes-drop" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true">
+        <defs>
+          <linearGradient id="dropGradVermelho" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ff4b4b" />
+            <stop offset="100%" stop-color="#a80000" />
+          </linearGradient>
+          <linearGradient id="dropGradPreto" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#334155" />
+            <stop offset="100%" stop-color="#000000" />
+          </linearGradient>
+          <linearGradient id="dropGradAzul" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#00d2ff" />
+            <stop offset="100%" stop-color="#0033cc" />
+          </linearGradient>
+          <linearGradient id="dropBrilho" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="rgba(255,255,255,0.6)" />
+            <stop offset="35%" stop-color="rgba(255,255,255,0)" />
+          </linearGradient>
+        </defs>
+        <g transform="translate(25, -5) rotate(15 30 40)">
+          <rect x="10" y="15" width="45" height="62" rx="6" fill="url(#dropGradVermelho)" />
+          <rect x="10" y="15" width="45" height="62" rx="6" fill="none" stroke="#ffffff" stroke-width="2" />
+        </g>
+        <g transform="translate(10, 5) rotate(5 30 40)">
+          <rect x="10" y="15" width="45" height="62" rx="6" fill="url(#dropGradPreto)" />
+          <rect x="10" y="15" width="45" height="62" rx="6" fill="none" stroke="#ffffff" stroke-width="2" />
+        </g>
+        <g transform="translate(0, 15) rotate(-10 30 40)">
+          <rect x="10" y="15" width="45" height="62" rx="6" fill="url(#dropGradAzul)" />
+          <rect x="10" y="15" width="45" height="62" rx="6" fill="none" stroke="#ffffff" stroke-width="2" />
+          <path d="M 16 15 L 49 15 L 49 35 L 16 35 Z" fill="url(#dropBrilho)" />
+        </g>
+      </svg>
+      <span>DROPS</span>
+    </div>
+
+    <div class="perfil-drops-grid" id="perfilDropsGridNex"></div>
+  </div>
+</section>
+
+<!-- ============================================
+     TABBAR FLUTUANTE
+============================================ -->
+<nav class="tabbar">
+  <button type="button" class="tab tab-mydrops active-tab" onclick="abrirTela('mydrops', 0)">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+      <circle cx="12" cy="7" r="4"></circle>
+    </svg>
+    <span>Perfil</span>
+  </button>
+
+  <button type="button" class="tab tab-nearby" onclick="abrirTela('nearby', 1)">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+      <circle cx="12" cy="10" r="3"></circle>
+    </svg>
+    <span>Nearby</span>
+  </button>
+
+  <button type="button" class="tab tab-nex" onclick="abrirTela('nex', 2)">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+    </svg>
+    <span>NEX</span>
+  </button>
+</nav>
+  
+<!-- ============================================
+     MODAIS
+============================================ -->
+
+<div id="msgMenuNex" class="msg-menu-nex"></div>
+
+<div id="editarMsgModalNex" class="modal-msg-nex">
+  <div class="modal-msg-box modal-edicao-box">
+    <div class="modal-edicao-topo">
+      <button type="button" class="modal-edicao-fechar" onclick="fecharModalEdicaoNex()">Fechar</button>
+      <button type="button" id="btnConcluirEdicaoNex" class="modal-edicao-concluir" onclick="concluirEdicaoNex()" disabled>Concluir</button>
+    </div>
+    <textarea id="editarMsgInputNex" class="modal-edicao-textarea" placeholder="Edite sua mensagem" oninput="atualizarBotaoEdicaoNex()" autofocus></textarea>
+  </div>
+</div>
+
+<div id="confirmDeleteModalNex" class="modal-msg-nex" style="display:none;">
+  <div class="modal-msg-box">
+    <div class="modal-confirm-delete-title">Deseja apagar esta mensagem?</div>
+    <div class="modal-confirm-delete-actions">
+      <button type="button" class="btn-delete-cancel-nex" onclick="fecharConfirmDeleteNex()">Não</button>
+      <button type="button" class="btn-delete-confirm-nex" onclick="confirmarApagarMsgNex()">Sim</button>
+    </div>
+  </div>
+</div>
+
+<div id="confirmDeleteMeModalNex" class="modal-msg-nex" style="display:none;">
+  <div class="modal-msg-box">
+    <div class="modal-confirm-delete-title">Apagar mensagem só pra você?</div>
+    <div class="modal-confirm-delete-actions">
+      <button type="button" class="btn-delete-cancel-nex" onclick="fecharConfirmDeleteMeNex()">Não</button>
+      <button type="button" class="btn-delete-confirm-nex" onclick="confirmarApagarPraMimNex()">Sim</button>
+    </div>
+  </div>
+</div>
+
+<div id="bloquearPerfilModalNex" class="modal-msg-nex" style="display:none;">
+  <div class="modal-msg-box">
+    <div class="modal-confirm-delete-title">Deseja bloquear esta pessoa?</div>
+    <div class="modal-confirm-delete-actions">
+      <button type="button" class="btn-delete-cancel-nex" onclick="fecharModalBloquearPerfilNex()">Não</button>
+      <button type="button" class="btn-delete-confirm-nex" onclick="confirmarBloqueioPerfilNex()">Sim</button>
+    </div>
+  </div>
+</div>
+
+<div id="bloqueandoUsuarioModalNex" class="modal-msg-nex" style="display:none;">
+  <div class="modal-msg-box"><div class="modal-confirm-delete-title">Bloqueando usuário 🔒</div></div>
+</div>
+
+<div id="modalDesbloquearNex" class="modal-msg-nex" style="display:none;">
+  <div class="modal-msg-box">
+    <div class="modal-confirm-delete-title">Deseja desbloquear este usuário?</div>
+    <div class="modal-confirm-delete-actions">
+      <button type="button" class="btn-delete-cancel-nex" onclick="fecharModalDesbloquearNex()">Não</button>
+      <button type="button" class="btn-delete-confirm-nex" onclick="confirmarDesbloqueioNex()">Sim</button>
+    </div>
+  </div>
+</div>
+
+<div id="modalSobreAppNex" class="sobre-app-overlay-nex" style="display:none;">
+  <div class="sobre-app-box-nex">
+    <button type="button" class="sobre-app-fechar-nex" onclick="fecharSobreAppNex()">✕</button>
+    <div class="sobre-app-topo-nex">
+      <img src="./assets/drops-icon.png" alt="Drops" class="sobre-app-logo-nex">
+      <h2 class="sobre-app-titulo-nex">Drops</h2>
+      <p class="sobre-app-tagline-nex">Proximidade e conexão</p>
+    </div>
+    <div class="sobre-app-divisor-nex"></div>
+    <p class="sobre-app-descricao-nex">Descubra quem está por perto. Compartilhe o que importa.</p>
+    <div class="sobre-app-divisor-nex"></div>
+    <div class="sobre-app-links-nex">
+  
+  <button type="button" class="sobre-app-link-nex" onclick="abrirDocSobreNex('novidades')">
+    <span class="sobre-app-link-icone-nex" style="width: 32px; height: 32px; border-radius: 10px; background: rgba(37, 99, 235, 0.15); color: #60a5fa; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M12 3l1.912 5.813a2 2 0 001.275 1.275L21 12l-5.813 1.912a2 2 0 00-1.275 1.275L12 21l-1.912-5.813a2 2 0 00-1.275-1.275L3 12l5.813-1.912a2 2 0 001.275-1.275L12 3z"></path></svg>
+    </span>
+    <span class="sobre-app-link-texto-nex">Novidades da versão</span>
+    <span class="sobre-app-link-seta-nex">→</span>
+  </button>
+
+  <button type="button" class="sobre-app-link-nex" onclick="abrirDocSobreNex('termos')">
+    <span class="sobre-app-link-icone-nex" style="width: 32px; height: 32px; border-radius: 10px; background: rgba(37, 99, 235, 0.15); color: #60a5fa; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+    </span>
+    <span class="sobre-app-link-texto-nex">Termos de Uso</span>
+    <span class="sobre-app-link-seta-nex">→</span>
+  </button>
+
+  <button type="button" class="sobre-app-link-nex" onclick="abrirDocSobreNex('privacidade')">
+    <span class="sobre-app-link-icone-nex" style="width: 32px; height: 32px; border-radius: 10px; background: rgba(37, 99, 235, 0.15); color: #60a5fa; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+    </span>
+    <span class="sobre-app-link-texto-nex">Privacidade</span>
+    <span class="sobre-app-link-seta-nex">→</span>
+  </button>
+
+  <button type="button" class="sobre-app-link-nex" onclick="abrirSuporteSobreNex()">
+  <span class="sobre-app-link-icone-nex" style="width: 32px; height: 32px; border-radius: 10px; background: rgba(37, 99, 235, 0.15); color: #60a5fa; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+  </span>
+  <span class="sobre-app-link-texto-nex">Suporte</span>
+  <span class="sobre-app-link-seta-nex">→</span>
+</button>
+
+<button type="button" class="sobre-app-link-nex" onclick="abrirPrivacidadePublicaNex()">
+  <span class="sobre-app-link-icone-nex" style="width: 32px; height: 32px; border-radius: 10px; background: rgba(37, 99, 235, 0.15); color: #60a5fa; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+  </span>
+  <span class="sobre-app-link-texto-nex">Privacidade (versão web)</span>
+  <span class="sobre-app-link-seta-nex">→</span>
+</button>
+
+<button type="button" class="sobre-app-link-nex" onclick="abrirExclusaoPublicaNex()">
+  <span class="sobre-app-link-icone-nex" style="width: 32px; height: 32px; border-radius: 10px; background: rgba(239, 68, 68, 0.15); color: #fca5a5; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+  </span>
+  <span class="sobre-app-link-texto-nex">Excluir minha conta (versão web)</span>
+  <span class="sobre-app-link-seta-nex">→</span>
+</button>
+
+    </div>
+    <div class="sobre-app-divisor-nex"></div>
+    <div class="sobre-app-rodape-nex">
+      <p class="sobre-app-versao-nex">Versão 1.0.0</p>
+      <p class="sobre-app-copy-nex">© 2026 Drops</p>
+      <p class="sobre-app-dev-nex">Desenvolvido por JQ Marques</p>
+    </div>
+  </div>
+</div>
+
+<div id="modalDocSobreNex" class="doc-sobre-overlay-nex" style="display:none;">
+  <div class="doc-sobre-box-nex">
+    <div class="doc-sobre-topo-nex">
+      <h3 id="docSobreTituloNex" class="doc-sobre-titulo-nex">Documento</h3>
+      <button type="button" class="doc-sobre-fechar-nex" onclick="fecharDocSobreNex()">✕</button>
+    </div>
+    <div id="docSobreCorpoNex" class="doc-sobre-corpo-nex"></div>
+    <button type="button" class="doc-sobre-ok-nex" onclick="fecharDocSobreNex()">Entendi</button>
+  </div>
+</div>
+
+<!-- ============================================
+     MODAL DE EXCLUSÃO DE CONTA (NOVO)
+============================================ -->
+<div id="modalExcluirContaNex" class="modal-sair-conta-nex" style="display:none; z-index: 2147483647;">
+  <div class="modal-sair-conta-box" style="border: 1px solid rgba(239, 68, 68, 0.3);">
+    
+    <div class="modal-sair-conta-icon" style="background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.3);">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="34" height="34" aria-hidden="true">
+        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+        <line x1="12" y1="9" x2="12" y2="13"></line>
+        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+      </svg>
+    </div>
+
+    <h2 class="modal-sair-conta-titulo">Excluir conta?</h2>
+    <p class="modal-sair-conta-subtitulo">
+      Esta ação é <strong style="color:#ef4444;">irreversível</strong>. Suas fotos, mensagens e dados serão apagados para sempre.
+    </p>
+
+    <div style="width: 100%; margin-bottom: 24px;">
+      <label style="display:block; color:#94a3b8; font-size:12px; font-weight:700; margin-bottom:8px; text-align:left;">
+        Digite <strong>EXCLUIR</strong> para confirmar:
+      </label>
+      <input 
+        type="text" 
+        id="inputConfirmarExclusaoNex" 
+        placeholder="EXCLUIR" 
+        autocomplete="off"
+        style="width:100%; height:48px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); border-radius:12px; padding:0 14px; color:#fff; font-size:15px; font-weight:700; outline:none; text-align:center; letter-spacing:2px; text-transform:uppercase; transition: border-color 0.2s;"
+      >
+    </div>
+
+    <div class="modal-sair-conta-actions">
+      <button type="button" class="btn-sair-cancelar" onclick="fecharModalExcluirContaNex()">Cancelar</button>
+      <button type="button" class="btn-sair-confirmar" id="btnConfirmarExclusaoFinalNex" style="background: rgba(239, 68, 68, 0.5); pointer-events: none;">
+        Excluir
+      </button>
+    </div>
+  </div>
+</div>
+
+<div id="modalSairContaNex" class="modal-sair-conta-nex" style="display:none;">
+  <div class="modal-sair-conta-box">
+    <div class="modal-sair-conta-icon" style="display: flex; align-items: center; justify-content: center;">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="34" height="34" aria-hidden="true">
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+        <polyline points="16 17 21 12 16 7"></polyline>
+        <line x1="21" y1="12" x2="9" y2="12"></line>
+      </svg>
+    </div>
+    <h2 class="modal-sair-conta-titulo">Sair da conta?</h2>
+    <p class="modal-sair-conta-subtitulo">Você vai precisar entrar novamente com seu e-mail para acessar o Drops.</p>
+    <div class="modal-sair-conta-actions">
+      <button type="button" class="btn-sair-cancelar" id="btnCancelarSairNex">Cancelar</button>
+      <button type="button" class="btn-sair-confirmar" id="btnConfirmarSairNex" style="display: flex; align-items: center; justify-content: center; gap: 8px;">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+          <polyline points="16 17 21 12 16 7"></polyline>
+          <line x1="21" y1="12" x2="9" y2="12"></line>
+        </svg>
+        Sair
+      </button>
+    </div>
+  </div>
+</div>
+
+  <!-- ============================================
+     VISUALIZADOR DE FOTO DE PERFIL / CAPA
+============================================ -->
+<div id="viewerPerfilNex" class="viewer-perfil-nex">
+  <button type="button" class="viewer-perfil-fechar" id="viewerPerfilFecharNex" aria-label="Fechar">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="18" y1="6" x2="6" y2="18"></line>
+      <line x1="6" y1="6" x2="18" y2="18"></line>
+    </svg>
+  </button>
+
+  <img id="viewerPerfilImgNex" src="" alt="Foto de perfil" class="viewer-perfil-img">
+</div>
+
+<div id="painelControleNex" class="controle-overlay-nex" style="display:none;">
+  <div class="controle-modal-nex">
+    <div class="controle-topo-nex">
+      <div class="controle-topo-esquerda-nex">
+  <div class="controle-avatar-nex" id="controleAvatarNex"></div>
+  <div class="controle-user-nex"><h3 id="controleNomeNex"></h3></div>
+      </div>
+      <button type="button" class="controle-fechar-nex" onclick="fecharPainelControleNex()">✕</button>
+    </div>
+
+   <div class="controle-bloco-nex">
+  <h4 style="display: flex; align-items: center; gap: 8px;">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true">
+      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+      <circle cx="12" cy="7" r="4"></circle>
+    </svg>
+    Meu perfil
+  </h4>
+      <button type="button" id="btnEditarNomeNex">Editar nome</button>
+      <button type="button" id="btnEditarAvatarNex">Editar avatar</button>
+      <button type="button" id="btnEditarBioNex">Editar bio</button>
+      <button type="button" id="btnEditarCapaNex">Editar capa</button>
+      <button type="button" id="btnEditarSocialNex">
+        <span>Editar social</span>
+        <span class="controle-social-icons-nex" id="controleSocialIconsNex">
+          <img src="./assets/instagram.png" alt="Instagram" data-rede="instagram">
+          <img src="./assets/whatsapp.png" alt="WhatsApp" data-rede="whatsapp">
+          <img src="./assets/tiktok.png" alt="TikTok" data-rede="tiktok">
+        </span>
+      </button>
+    </div>
+
+    <div class="controle-bloco-nex">
+  <h4 style="display: flex; align-items: center; gap: 8px;">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+    </svg>
+    Privacidade
+  </h4>
+  
+  <!-- Toggle Secret Mode com SVG -->
+  <div class="controle-toggle-row">
+    <div class="controle-toggle-label">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" aria-hidden="true">
+        <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+        <line x1="1" y1="1" x2="23" y2="23"></line>
+      </svg>
+      Secret Mode
+    </div>
+    <div class="controle-toggle-switch" id="toggleSecretModeNex" onclick="alternarSecretModeNex()"></div>
+  </div>
+
+  <!-- Botão Solicitações com SVG -->
+  <button type="button" id="btnSolicitacoesSecretNex" class="btn-solicitacoes-secret" onclick="abrirSolicitacoesSecretNex()">
+    <span style="display: flex; align-items: center; gap: 10px;">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" aria-hidden="true">
+        <polyline points="22 12 16 12 14 15 10 15 8 12 2 12"></polyline>
+        <path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path>
+      </svg>
+      Solicitações
+    </span>
+    <span class="badge-solicitacao" id="badgeSolicitacoesNex" style="display:none;">0</span>
+  </button>
+    </div>
+
+    <div class="controle-bloco-nex">
+  <h4 style="display: flex; align-items: center; gap: 8px;">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true">
+      <path d="M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"></path>
+    </svg>
+    Adeptos
+  </h4>
+      <button type="button" id="btnMeusAdeptosNex">👑 Meus Adeptos</button>
+    </div>
+
+    <div class="controle-bloco-nex">
+  <h4 style="display: flex; align-items: center; gap: 8px;">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true">
+      <circle cx="12" cy="12" r="3"></circle>
+      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+    </svg>
+    Sistema
+  </h4>
+      <div class="controle-toggle-row" id="btnToggleSomNex" style="cursor: pointer;">
+  <div class="controle-toggle-label">🔊 Sons</div>
+  <div class="controle-toggle-switch" id="switchSomNex" style="pointer-events: none;"></div>
+</div>
+
+<div class="controle-toggle-row" id="btnToggleVibracaoNex" style="cursor: pointer;">
+  <div class="controle-toggle-label">📳 Vibração</div>
+  <div class="controle-toggle-switch" id="switchVibracaoNex" style="pointer-events: none;"></div>
+</div>
+
+<div class="controle-toggle-row" id="btnAtivarPushNex" style="cursor: pointer;">
+  <div class="controle-toggle-label" id="textoPushNex">🔔 Notificações</div>
+  <div class="controle-toggle-switch" id="switchPushNex" style="pointer-events: none;"></div>
+</div>
+      <button type="button" id="btnLimparPerfilNex">🧹 Limpar perfil</button>
+      <button type="button" id="btnSobreAppNex">
+  <span style="display: flex; align-items: center; gap: 10px;">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true">
+      <circle cx="12" cy="12" r="10"></circle>
+      <line x1="12" y1="16" x2="12" y2="12"></line>
+      <line x1="12" y1="8" x2="12.01" y2="8"></line>
+    </svg>
+    Sobre o app
+  </span>
+      </button>
+      <button type="button" onclick="abrirConsentimentosNex()">🔐 Privacidade e consentimentos</button>
+<button type="button" onclick="sairDaContaNex()">🚪 Sair da conta</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================
+     MODAL: MEU QR CODE
+============================================ -->
+<div id="modalMeuQrCodeNex" class="modal-msg-nex" style="display:none; z-index: 2147483647;">
+  <div class="modal-msg-box" style="background:#0f172a; align-items: center; text-align: center; padding: 24px;">
+    <h3 style="color:#fff; font-size: 18px; font-weight: 900; margin-bottom: 8px;">Meu QR Code</h3>
+    <p style="color:#94a3b8; font-size: 13px; margin-bottom: 20px;">Mostre este código para alguém adicionar você.</p>
+    
+    <div style="background: #fff; padding: 16px; border-radius: 16px; display: inline-block; margin-bottom: 20px;">
+      <div id="qrcodeCanvasNex"></div>
+    </div>
+
+    <div style="display: flex; gap: 10px; width: 100%;">
+      <button type="button" onclick="fecharMeuQrCodeNex()" style="flex: 1; height: 48px; border-radius: 14px; border: none; background: rgba(255,255,255,0.08); color: #fff; font-weight: 800; font-size: 15px; cursor: pointer;">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================
+     MODAL: LER QR CODE (CÂMERA)
+============================================ -->
+<div id="modalLeitorQrCodeNex" class="modal-msg-nex" style="display:none; z-index: 2147483647;">
+  <div class="modal-msg-box" style="background:#0f172a; padding: 20px; text-align: center;">
+    <h3 style="color:#fff; font-size: 18px; font-weight: 900; margin-bottom: 16px;">Ler QR Code</h3>
+    
+    <!-- Onde a câmera vai aparecer -->
+    <div id="leitorQrCodeCanvasNex" style="width: 100%; border-radius: 16px; overflow: hidden; margin-bottom: 20px;"></div>
+
+    <button type="button" onclick="fecharLeitorQrCodeNex()" style="width: 100%; height: 48px; border-radius: 14px; border: none; background: rgba(239,68,68,0.15); color: #fca5a5; font-weight: 800; font-size: 15px; cursor: pointer;">Cancelar Leitura</button>
+  </div>
+</div>
+
+<!-- ============================================
+     MODAL: SOLICITAÇÕES DE ACESSO (SECRET MODE)
+============================================ -->
+<div id="modalSolicitacoesSecretNex" class="modal-msg-nex" style="display:none; z-index: 2147483647;">
+  <div class="modal-msg-box" style="background:#0f172a; max-height: 80vh; display: flex; flex-direction: column;">
+    
+    <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,.08);">
+      <h3 style="color:#fff; font-size:18px; font-weight:900; margin:0;">Solicitações de Acesso</h3>
+      <button type="button" onclick="fecharSolicitacoesSecretNex()" style="background:rgba(255,255,255,.08); border:none; color:#fff; width:36px; height:36px; border-radius:50%; font-size:16px; font-weight:900; cursor:pointer;">✕</button>
+    </div>
+
+    <div id="listaSolicitacoesSecretNex" style="display:flex; flex-direction:column; gap:10px; overflow-y: auto; padding-top: 16px;">
+      <div style="text-align:center; padding:20px; color:#94a3b8; font-size:13px;">Carregando...</div>
+    </div>
+
+  </div>
+</div>
+  
+<!-- ============================================
+     MODAL: PRIVACIDADE E CONSENTIMENTOS
+============================================ -->
+<div id="modalConsentimentosNex" class="modal-msg-nex" style="display:none;">
+  <div class="modal-msg-box" style="background:#0f172a; border:1px solid rgba(255,255,255,.08); max-height: 88vh; overflow-y: auto;">
+
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,.08);">
+      <h3 style="color:#fff; font-size:18px; font-weight:900; margin:0;">🔐 Privacidade e consentimentos</h3>
+      <button type="button" onclick="fecharConsentimentosNex()" style="background:rgba(255,255,255,.08); border:none; color:#fff; width:36px; height:36px; border-radius:50%; font-size:16px; font-weight:900; cursor:pointer;">✕</button>
+    </div>
+
+    <p style="color:#94a3b8; font-size:13px; line-height:1.5; margin:14px 0 16px;">
+      Aqui você vê o que aceitou e pode revogar a qualquer momento. A revogação da localização precisa desativa a busca por pessoas próximas.
+    </p>
+
+    <div id="listaConsentimentosNex" style="display:flex; flex-direction:column; gap:10px;">
+      <div style="text-align:center; padding:20px; color:#94a3b8; font-size:13px;">Carregando...</div>
+    </div>
+
+    <div style="height:1px; background:rgba(255,255,255,.08); margin:18px 0;"></div>
+
+    <div style="display:flex; flex-direction:column; gap:10px;">
+      <button type="button" onclick="abrirPrivacidadePublicaNex()" style="background:rgba(37,99,235,.15); color:#60a5fa; border:1px solid rgba(37,99,235,.3); border-radius:14px; padding:12px 16px; font-size:14px; font-weight:800; cursor:pointer; text-align:left;">
+        📄 Ver Política de Privacidade (versão web)
+      </button>
+      <button type="button" onclick="abrirExclusaoPublicaNex()" style="background:rgba(239,68,68,.12); color:#fca5a5; border:1px solid rgba(239,68,68,.3); border-radius:14px; padding:12px 16px; font-size:14px; font-weight:800; cursor:pointer; text-align:left;">
+        🗑️ Solicitar exclusão de conta (versão web)
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<div id="painelMeusAdeptosNex" class="adeptos-overlay-nex" style="display:none;">
+  <div class="adeptos-modal-nex">
+    <div class="adeptos-topo-nex">
+      <h3>👑 Meus Adeptos</h3>
+      <button type="button" class="adeptos-fechar-nex" onclick="fecharMeusAdeptosNex()">✕</button>
+    </div>
+    <p class="adeptos-descricao-nex">Pessoas que estão engajadas com você em suas publicações.</p>
+    <div id="listaMeusAdeptosNex" class="lista-adeptos-nex"></div>
+  </div>
+</div>
+
+<div id="painelBloqueadosNex" class="bloqueados-overlay-nex" style="display:none;">
+  <div class="bloqueados-modal-nex">
+    <div class="bloqueados-topo-nex">
+      <h3>🔐 Bloqueados</h3>
+      <button type="button" class="bloqueados-fechar-nex" onclick="fecharBloqueadosNex()">✕</button>
+    </div>
+    <div id="listaBloqueadosNex" class="lista-bloqueados-nex"></div>
+  </div>
+</div>
+
+<div id="painelDesconectadosNex" class="desconectados-overlay-nex" style="display:none;">
+  <div class="desconectados-modal-nex">
+    <div class="desconectados-topo-nex">
+      <h3>⛓️‍💥 Desconectou</h3>
+      <button type="button" class="desconectados-fechar-nex" onclick="fecharDesconectadosNex()">✕</button>
+    </div>
+    <div id="listaDesconectadosNex" class="lista-desconectados-nex"></div>
+  </div>
+</div>
+<!-- ============================================
+     MODAL DO MURAL
+============================================ -->
+<div id="modalMuralNex" class="mural-overlay-nex" style="display:none;">
+
+  <div class="mural-janela-nex">
+
+    <!-- ─── TOPO: título + ferramentas + fechar ─── -->
+<div class="mural-topo-nex">
+  <span class="mural-topo-titulo-nex" style="display: flex; align-items: center; gap: 8px;">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" aria-hidden="true">
+      <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path>
+    </svg>
+    Mural
+  </span>
+
+  <div class="mural-topo-ferramentas-nex">
+    <button type="button" class="mural-ferramenta-nex" id="muralBtnTextoNex" data-ferramenta="texto" aria-label="Adicionar Texto" style="display: flex; align-items: center; justify-content: center; gap: 4px;">
+  <span style="font-weight: 900; font-size: 16px; color: #fff;">T</span>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true">
+    <circle cx="12" cy="12" r="10"></circle>
+    <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+    <line x1="9" y1="9" x2="9.01" y2="9"></line>
+    <line x1="15" y1="9" x2="15.01" y2="9"></line>
+  </svg>
+    </button>
+    
+    <button type="button" class="mural-ferramenta-nex" id="muralBtnFotoNex" data-ferramenta="foto" aria-label="Adicionar Foto">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+        <circle cx="8.5" cy="8.5" r="1.5"></circle>
+        <polyline points="21 15 16 10 5 21"></polyline>
+      </svg>
+    </button>
+    
+    <button type="button" class="mural-ferramenta-nex mural-btn-limpar-nex" id="muralBtnLimparNex" aria-label="Limpar Mural" title="Limpar mural">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" aria-hidden="true">
+        <polyline points="3 6 5 6 21 6"></polyline>
+        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+        <line x1="10" y1="11" x2="10" y2="17"></line>
+        <line x1="14" y1="11" x2="14" y2="17"></line>
+      </svg>
+    </button>
+
+    <button type="button" class="mural-topo-fechar-nex" aria-label="Fechar">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" aria-hidden="true">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+  </div>
+</div>
+    
+    <!-- ─── ÁREA DO MURAL (canvas) ─── -->
+    <div class="mural-area-wrap-nex">
+
+      <!-- Canvas scrollável -->
+      <div class="mural-canvas-scroll-nex" id="muralScrollNex">
+        <div class="mural-canvas-nex" id="muralCanvasNex">
+
+          
+          <!-- Camada de elementos (textos, emojis, fotos) -->
+          <div class="mural-camada-elementos-nex" id="muralCamadaElementosNex"></div>
+
+          <!-- Aviso de limite inferior -->
+<div class="mural-limite-nex" id="muralLimiteInferiorNex">Você chegou ao limite</div>
+
+        </div>
+      </div>
+
+      <!-- Aviso de limite superior -->
+<div class="mural-limite-topo-nex" id="muralLimiteSuperiorNex">Você chegou ao limite</div>
+
+      <!-- ⚠️ Setas e controles superiores removidos para dar lugar às alças e ao menu Aa -->
+
+    </div>
+
+    <!-- ─── RODAPÉ: salvar ─── -->
+    <div class="mural-rodape-nex">
+      <button type="button" class="mural-btn-salvar-nex" id="muralBtnSalvarNex">Salvar arte</button>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- Input escondido para foto do mural -->
+<input type="file" id="muralInputFotoNex" accept="image/*" hidden>
+
+
+<!-- Modal de Confirmação — Limpar Mural -->
+<div id="muralConfirmLimparNex" class="mural-texto-overlay-nex" style="display:none;">
+  <div class="mural-texto-box-nex">
+    <h3 style="color:#fff;font-size:18px;font-weight:900;margin:0 0 8px;text-align:center;">🧹 Limpar todo o mural?</h3>
+    <p style="color:#94a3b8;font-size:14px;line-height:1.45;margin:0 0 16px;text-align:center;">Isso vai <strong style="color:#fca5a5;">apagar tudo</strong> que todos já colocaram aqui. Não dá pra desfazer.</p>
+    <div class="mural-texto-actions-nex" style="flex-direction:column;gap:8px;">
+      <button type="button" class="mural-texto-aplicar-nex" id="muralConfirmLimparOkNex">Apagar tudo</button>
+      <button type="button" class="mural-texto-cancelar-nex" id="muralConfirmLimparCancelarNex">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal de Confirmação — Sair do Mural sem Salvar -->
+<div id="muralConfirmSairNex" class="mural-texto-overlay-nex" style="display:none;">
+  <div class="mural-texto-box-nex">
+    <h3 style="color:#fff;font-size:18px;font-weight:900;margin:0 0 8px;text-align:center;">Sair sem salvar?</h3>
+    <p style="color:#94a3b8;font-size:14px;line-height:1.45;margin:0 0 16px;text-align:center;">Você adicionou coisas novas que ainda não foram salvas. Se sair agora, essas alterações serão perdidas.</p>
+    <div class="mural-texto-actions-nex" style="flex-direction:column;gap:8px;">
+      <button type="button" class="mural-texto-aplicar-nex" id="muralConfirmSalvarSairNex">Salvar e sair</button>
+      <button type="button" class="mural-texto-cancelar-nex" id="muralConfirmSairSemSalvarNex" style="background:rgba(239,68,68,0.18);color:#fca5a5;">Sair sem salvar</button>
+      <button type="button" class="mural-texto-cancelar-nex" id="muralConfirmContinuarNex" style="background:transparent;">Continuar editando</button>
+    </div>
+  </div>
+</div>
+
+<!-- ⚠️ Modal de texto removido (agora a edição é inline igual ao Notas) -->
+
+<!-- Modal de Confirmação — Limpar Perfil -->
+<div id="confirmLimparPerfilModalNex" class="modal-msg-nex" style="display:none;">
+  <div class="modal-msg-box">
+    <div class="modal-confirm-delete-title">
+      Tem certeza? Isso vai apagar <strong>foto de capa</strong>, <strong>foto de perfil</strong>, <strong>bio</strong> e <strong>todas as publicações</strong>. Não dá pra desfazer.
+    </div>
+    <div class="modal-confirm-delete-actions">
+      <button type="button" class="btn-delete-cancel-nex" onclick="fecharConfirmLimparPerfilNex()">Cancelar</button>
+      <button type="button" class="btn-delete-confirm-nex" onclick="confirmarLimparPerfilNex()">Apagar tudo</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal de Confirmação — Mudança de Nome -->
+<div id="confirmNomeModalNex" class="modal-msg-nex" style="display:none;">
+  <div class="modal-msg-box">
+    <div class="modal-confirm-delete-title">
+      Após salvar, você só poderá mudar o nome novamente em <strong>30 dias</strong>. Deseja continuar?
+    </div>
+    <div class="modal-confirm-delete-actions">
+      <button type="button" class="btn-delete-cancel-nex" onclick="fecharConfirmNomeNex()">Cancelar</button>
+      <button type="button" class="btn-delete-confirm-nex" onclick="confirmarSalvarNomeNex()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Editar Nome -->
+<div class="mydrops-bio-modal" id="nomeModal">
+  <div class="mydrops-bio-box">
+    <h3>Editar nome</h3>
+    <input type="text" id="inputNomeNex" class="nome-edit-input-nex" maxlength="40" placeholder="Seu nome" autocomplete="name">
+    <p id="nomeAjudaNex" class="nome-edit-ajuda-nex">Letras, números e até 2 emojis. Máx. 3 palavras.</p>
+    <p id="nomeCooldownNex" class="nome-edit-cooldown-nex"></p>
+    <div class="mydrops-bio-actions">
+      <button type="button" id="cancelarNomeNex">Cancelar</button>
+      <button type="button" id="salvarNomeNex">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Editar Bio -->
+<div class="mydrops-bio-modal" id="bioModal">
+  <div class="mydrops-bio-box">
+    <h3>Editar bio</h3>
+    <div class="bio-toolbar">
+  
+  <!-- FONTES -->
+  <div class="bio-toolbar-linha">
+    <span class="bio-toolbar-label">Fonte</span>
+    <div class="bio-fontes-lista">
+      <button type="button" class="bio-fonte-btn ativo" data-fonte="'Caveat', cursive" style="font-family: 'Caveat', cursive;">Abc</button>
+      <button type="button" class="bio-fonte-btn" data-fonte="'Inter', sans-serif" style="font-family: 'Inter', sans-serif;">Abc</button>
+      <button type="button" class="bio-fonte-btn" data-fonte="Georgia, serif" style="font-family: Georgia, serif;">Abc</button>
+      <button type="button" class="bio-fonte-btn" data-fonte="'Courier New', monospace" style="font-family: 'Courier New', monospace;">Abc</button>
+    </div>
+  </div>
+
+  <!-- CORES -->
+  <div class="bio-toolbar-linha">
+    <span class="bio-toolbar-label">Cor</span>
+    <div class="bio-cores-lista">
+      <button type="button" class="bio-cor-btn ativo" data-cor="#ffffff" style="background: #ffffff;"></button>
+      <button type="button" class="bio-cor-btn" data-cor="#1a1a1a" style="background: #1a1a1a;"></button>
+      <button type="button" class="bio-cor-btn" data-cor="#ef4444" style="background: #ef4444;"></button>
+      <button type="button" class="bio-cor-btn" data-cor="#f59e0b" style="background: #f59e0b;"></button>
+      <button type="button" class="bio-cor-btn" data-cor="#22c55e" style="background: #22c55e;"></button>
+      <button type="button" class="bio-cor-btn" data-cor="#2563eb" style="background: #2563eb;"></button>
+      <button type="button" class="bio-cor-btn" data-cor="#8b5cf6" style="background: #8b5cf6;"></button>
+      <button type="button" class="bio-cor-btn" data-cor="#ec4899" style="background: #ec4899;"></button>
+    </div>
+  </div>
+
+  <!-- ALINHAMENTO -->
+  <div class="bio-toolbar-linha">
+    <span class="bio-toolbar-label">Alinhar</span>
+    <div class="bio-alinhamento-lista">
+      <button type="button" class="bio-align-btn ativo" data-align="left" aria-label="Alinhar à esquerda" style="display: flex; align-items: center; justify-content: center;">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="18" y2="18"/></svg>
+      </button>
+      <button type="button" class="bio-align-btn" data-align="center" aria-label="Centralizar" style="display: flex; align-items: center; justify-content: center;">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="5" y1="18" x2="19" y2="18"/></svg>
+      </button>
+      <button type="button" class="bio-align-btn" data-align="right" aria-label="Alinhar à direita" style="display: flex; align-items: center; justify-content: center;">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="9" y1="12" x2="21" y2="12"/><line x1="6" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+
+    </div>
+    <textarea id="inputBioNex" maxlength="190" placeholder="Escreva algo sobre você..."></textarea>
+    <div class="mydrops-bio-actions">
+      <button type="button" id="cancelarBioNex">Cancelar</button>
+      <button type="button" id="salvarBioNex">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Editar Social -->
+<div class="social-modal-nex" id="socialModalNex">
+  <div class="social-box-nex">
+    <h3>Editar social</h3>
+    <label for="inputInstagramNex">Instagram</label>
+    <input type="text" id="inputInstagramNex" placeholder="https://instagram.com/seuperfil">
+    <label for="inputTiktokNex">TikTok</label>
+    <input type="text" id="inputTiktokNex" placeholder="https://tiktok.com/@seuperfil">
+    <label for="inputWhatsappNex">WhatsApp</label>
+    <input type="text" id="inputWhatsappNex" placeholder="https://wa.me/55...">
+    <div class="social-actions-nex">
+      <button type="button" id="cancelarSocialNex">Cancelar</button>
+      <button type="button" id="salvarSocialNex">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Inputs de capa e avatar -->
+<input type="file" id="inputCapaNex" accept="image/*" hidden>
+<input type="file" id="inputAvatarNex" accept="image/*" hidden>
+<!-- ============================================
+     CÂMERA E EDITORES DO MY DROPS
+============================================ -->
+
+<!-- Câmera MyDrops -->
+<div id="cameraMyDropsOverlayNex" class="camera-mydrops-overlay-nex" style="display:none;">
+  <video id="cameraMyDropsPreviewNex" autoplay playsinline muted></video>
+  <div class="camera-mydrops-topo-nex">
+    <div id="cameraMyDropsTimerNex" class="camera-mydrops-timer-nex">00:00</div>
+  </div>
+  <button type="button" id="cameraMyDropsSwitchNex" class="camera-mydrops-switch-nex">🔄</button>
+  <button type="button" id="cameraMyDropsRecordNex" class="camera-mydrops-record-nex"></button>
+</div>
+
+
+<!-- Modal de Fundo -->
+<div id="modalFundoMyDropsNex" class="hidden">
+  <div class="modal-fundo-box">
+    <div class="modal-fundo-titulo">🎨 Escolha o fundo</div>
+
+    <!-- A paleta abre visível direto, sem botões de opção -->
+    <div class="modal-fundo-cores" id="fundoPaletaCores" style="display:block;">
+      <div class="fundo-cores-grid">
+        <!-- LINHA 1: Básicas -->
+        <button class="fundo-cor" style="background:#ffffff;" data-cor="#ffffff"></button>
+        <button class="fundo-cor" style="background:#000000;" data-cor="#000000"></button>
+        <button class="fundo-cor" style="background:#ff0000;" data-cor="#ff0000"></button>
+        <button class="fundo-cor" style="background:#00ff00;" data-cor="#00ff00"></button>
+        <button class="fundo-cor" style="background:#0000ff;" data-cor="#0000ff"></button>
+        
+        <!-- LINHA 2: Fortes -->
+        <button class="fundo-cor" style="background:#ffff00;" data-cor="#ffff00"></button>
+        <button class="fundo-cor" style="background:#ff00ff;" data-cor="#ff00ff"></button>
+        <button class="fundo-cor" style="background:#00ffff;" data-cor="#00ffff"></button>
+        <button class="fundo-cor" style="background:#888888;" data-cor="#888888"></button>
+        <button class="fundo-cor" style="background:#ff8800;" data-cor="#ff8800"></button>
+
+        <!-- LINHA 3: Baby (Pastéis) -->
+        <button class="fundo-cor" style="background:#FFC0CB;" data-cor="#FFC0CB"></button>
+        <button class="fundo-cor" style="background:#A7C7E7;" data-cor="#A7C7E7"></button>
+        <button class="fundo-cor" style="background:#C1E1C1;" data-cor="#C1E1C1"></button>
+        <button class="fundo-cor" style="background:#FFFACD;" data-cor="#FFFACD"></button>
+        <button class="fundo-cor" style="background:#E6E6FA;" data-cor="#E6E6FA"></button>
+        
+        <!-- LINHA 4: Degradês -->
+        <button class="fundo-cor" style="background: linear-gradient(135deg, #d8b4e2, #ffffff);" data-cor="linear-gradient(135deg, #d8b4e2, #ffffff)"></button>
+        <button class="fundo-cor" style="background: linear-gradient(135deg, #a1c4fd, #ffffff);" data-cor="linear-gradient(135deg, #a1c4fd, #ffffff)"></button>
+        <button class="fundo-cor" style="background: linear-gradient(135deg, #ff9a9e, #ffffff);" data-cor="linear-gradient(135deg, #ff9a9e, #ffffff)"></button>
+        <button class="fundo-cor" style="background: linear-gradient(135deg, #d4fc79, #96e6a1);" data-cor="linear-gradient(135deg, #d4fc79, #96e6a1)"></button>
+        <button class="fundo-cor" style="background: linear-gradient(135deg, #ff7e5f, #feb47b);" data-cor="linear-gradient(135deg, #ff7e5f, #feb47b)"></button>
+      </div>
+    </div>
+
+    <!-- Botões de Ação -->
+    <div class="modal-fundo-actions">
+      <button type="button" id="fundoCancelarBtn">Cancelar</button>
+      <button type="button" id="fundoAplicarBtn">Aplicar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Input de cor nativo (mantido oculto apenas para compatibilidade, se necessário) -->
+<input type="color" id="fundoColorPicker" value="#08111f" style="display: none;">
+
+<!-- ============================================
+     MODAL DE DURAÇÃO (CORRIGIDO)
+============================================ -->
+<div id="modalDuracaoPublicacaoMyDropsNex" class="hidden">
+  <div class="modal-duracao-box">
+    
+    <!-- Título com SVG de Relógio -->
+    <div class="modal-duracao-titulo">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"></circle>
+        <polyline points="12 6 12 12 16 14"></polyline>
+      </svg>
+      Duração do Drop
+    </div>
+
+    <!-- Opções (Cápsulas) -->
+    <div class="modal-duracao-opcoes">
+      <label class="modal-duracao-opcao">
+        <input type="radio" name="duracaoPublicacaoMyDropsNex" value="24h" checked>
+        <span>24 horas</span>
+      </label>
+      <label class="modal-duracao-opcao">
+  <input type="radio" name="duracaoPublicacaoMyDropsNex" value="custom">
+  <span>Escolher duração</span>
+      </label>
+    </div>
+
+    <!-- Roleta de horas (Só aparece se Escolher duração) -->
+<div id="duracaoPersonalizadaWrapMyDropsNex" class="modal-duracao-personalizado">
+  <label>Por quanto tempo este Drop ficará no ar?</label>
+
+  <div class="horas-picker-nex" id="horasPickerMyDropsNex">
+    <!-- 1..720 itens gerados via JS -->
+  </div>
+  <div class="label-horas-nex">horas</div>
+</div>
+
+    <!-- Botões de Ação com SVG -->
+    <div class="modal-footer-duracao">
+      <button type="button" id="cancelarDuracaoPublicacaoMyDropsNex" class="btn-duracao-cancelar">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+        Cancelar
+      </button>
+      <button type="button" id="concluirDuracaoPublicacaoMyDropsNex" class="btn-duracao-concluir" disabled>
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+        Concluir
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================
+     EDITOR DE NOTAS
+============================================ -->
+<div id="notasEditorNex">
+  <!-- Palco (mesa escura ao redor do papel) -->
+  <div id="notasPalcoNex">
+    <!-- Papel onde o usuário escreve -->
+    <div id="notasPapelNex">
+      <!-- Camada de elementos (texto, foto) -->
+      <div id="notasCamadaNex"></div>
+    </div>
+  </div>
+
+  <!-- Barra superior — modo normal (nada selecionado) -->
+  <div id="notasBarraTopoNex">
+
+<button type="button" class="notas-btn-topo" id="notasBtnTextoNex" style="display: flex; align-items: center; justify-content: center; gap: 4px;">
+  <span style="font-weight: 900; font-size: 16px;">T</span>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true">
+    <circle cx="12" cy="12" r="10"></circle>
+    <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+    <line x1="9" y1="9" x2="9.01" y2="9"></line>
+    <line x1="15" y1="9" x2="15.01" y2="9"></line>
+  </svg>
+</button>
+    
+    <button type="button" class="notas-btn-topo" id="notasBtnFotoNex">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true">
+    <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path>
+  </svg>
+    </button>
+    
+    <button type="button" class="notas-btn-topo" id="notasBtnFundoNex">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true">
+    <path d="m19 11-8-8-8.6 8.6a2 2 0 0 0 0 2.8l5.2 5.2c.8.8 2 .8 2.8 0L19 11Z"></path>
+    <path d="m5 2 5 5"></path>
+    <path d="M2 13h15"></path>
+    <path d="M22 20a2 2 0 1 1-4 0c0-1.6 1.7-2.4 2-4 .3 1.6 2 2.4 2 4Z"></path>
+  </svg>
+    </button>
+    
+    <button type="button" class="notas-btn-topo" id="notasBtnSalvarNex" style="display: flex; align-items: center; gap: 6px;">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true">
+    <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+    <polyline points="17 21 17 13 7 13 7 21"></polyline>
+    <polyline points="7 3 7 8 15 8"></polyline>
+  </svg>
+  Salvar
+    </button>
+    
+    <button type="button" class="notas-btn-topo" id="notasBtnSairNex">Sair</button>
+  </div>
+
+  <!-- Barra superior — modo texto selecionado -->
+  <div id="notasBarraContextoNex">
+    <button type="button" class="notas-btn-topo" id="notasBtnTemaNex" style="display: flex; align-items: center; gap: 6px;">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true">
+    <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle>
+    <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle>
+    <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle>
+    <circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle>
+    <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path>
+  </svg>
+  Tema
+    </button>
+    
+    <button type="button" class="notas-btn-topo" id="notasBtnAaNex" style="display: flex; align-items: center; gap: 4px;">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true">
+    <polyline points="4 20 10 4 16 20"></polyline>
+    <line x1="6" y1="14" x2="14" y2="14"></line>
+  </svg>
+  <span style="font-weight: 900; font-size: 14px;">Aa</span>
+    </button>
+  </div>
+
+  <!-- Rodapé — Legenda cápsula + Publicar -->
+  <div id="notasLegendaRowNex">
+    <div class="notas-legenda-capsula">
+      <textarea
+        id="notasLegendaInputNex"
+        class="notas-legenda-input"
+        maxlength="500"
+        placeholder="✍🏼 Legenda (opcional)"></textarea>
+      <span id="notasLegendaContadorNex" class="notas-legenda-contador">0/500</span>
+    </div>
+    <button type="button" id="notasBtnPublicarNex">Publicar</button>
+  </div>
+</div>
+
+<!-- Input escondido pra foto do Notas -->
+<input type="file" id="notasInputFotoNex" accept="image/*" hidden>
+
+<!-- ============================================
+     EDITOR DE FOTO
+============================================ -->
+<div id="fotoEditorNex">
+  <!-- Palco (mesa escura ao redor da foto) -->
+  <div id="fotoPalcoNex">
+    <!-- Papel onde fica a foto + elementos -->
+    <div id="fotoPapelNex">
+      <!-- Camada de elementos (texto, fotos por cima) -->
+      <div id="fotoCamadaNex"></div>
+    </div>
+  </div>
+
+  <!-- Barra superior — modo normal (nada selecionado) -->
+<div id="fotoBarraTopoNex">
+  <!-- 1. Texto -->
+  <button type="button" class="foto-btn-topo" id="fotoBtnTextoNex" style="display: flex; align-items: center; gap: 4px;">
+    <span style="font-weight: 900; font-size: 16px;">T</span>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true">
+      <circle cx="12" cy="12" r="10"></circle>
+      <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+      <line x1="9" y1="9" x2="9.01" y2="9"></line>
+      <line x1="15" y1="9" x2="15.01" y2="9"></line>
+    </svg>
+  </button>
+
+  <!-- 2. Clipe (Sticker) -->
+  <button type="button" class="foto-btn-topo so-icone" id="fotoBtnFotoNex">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" aria-hidden="true">
+      <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path>
+    </svg>
+  </button>
+
+  <!-- 3. Salvar (Disquete) -->
+  <button type="button" class="foto-btn-topo" id="fotoBtnSalvarNex" style="display: flex; align-items: center; gap: 6px;">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true">
+      <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+      <polyline points="17 21 17 13 7 13 7 21"></polyline>
+      <polyline points="7 3 7 8 15 8"></polyline>
+    </svg>
+    Salvar
+  </button>
+
+  <!-- 4. Sair -->
+  <button type="button" class="foto-btn-topo sair" id="fotoBtnSairNex">Sair</button>
+</div>
+
+<!-- Barra superior — modo texto selecionado -->
+<div id="fotoBarraContextoNex">
+  <button type="button" class="foto-btn-topo" id="fotoBtnTemaNex" style="display: flex; align-items: center; gap: 6px;">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true">
+      <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle>
+      <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle>
+      <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle>
+      <circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle>
+      <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path>
+    </svg>
+    Tema
+  </button>
+
+  <button type="button" class="foto-btn-topo" id="fotoBtnAaNex" style="display: flex; align-items: center; gap: 4px;">
+    <span style="font-weight: 900; font-size: 14px;">Aa</span>
+  </button>
+</div>
+
+  <!-- Rodapé — Legenda cápsula + Publicar -->
+  <div id="fotoLegendaRowNex">
+    <div class="foto-legenda-capsula">
+      <textarea
+        id="legendaMyDropsInput"
+        class="foto-legenda-input"
+        maxlength="500"
+        placeholder="✍🏼 Legenda (opcional)"></textarea>
+      <span id="legendaContadorMyDrops" class="foto-legenda-contador">0/500</span>
+    </div>
+    <button type="button" id="fotoBtnPublicarNex">Publicar</button>
+  </div>
+</div>
+
+<!-- Input escondido pra foto principal do Foto -->
+<input type="file" id="fotoInputImagemNex" accept="image/*" hidden>
+
+<!-- Input escondido pra adicionar fotos por cima (sticker) -->
+<input type="file" id="fotoInputStickerNex" accept="image/*" hidden>
+
+<!-- ============================================
+     EDITOR DE VÍDEO
+============================================ -->
+<div id="videoEditorNex">
+  <!-- Palco (mesa escura ao redor do vídeo) -->
+  <div id="videoPalcoNex">
+    <!-- Papel onde fica o vídeo em COVER -->
+    <div id="videoPapelNex">
+      <!-- Vídeo em si -->
+      <video id="videoPreviewNex" autoplay playsinline muted></video>
+
+      <!-- Camada de elementos (futuro: stickers) -->
+      <div id="videoCamadaNex"></div>
+
+      <!-- Controles play/pause + tempo -->
+      <div id="videoControlesNex">
+        <button type="button" id="videoBtnPlayNex" aria-label="Play/Pause">❚❚</button>
+        <span id="videoTempoNex">00:00</span>
+        <div id="videoProgressoNex">
+          <div id="videoProgressoFillNex"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Barra superior — pill (Loop + Sair) -->
+  <div id="videoBarraTopoNex">
+  <button type="button" class="video-btn-topo" id="videoBtnLoopNex" aria-label="Loop">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="22" height="22" aria-hidden="true">
+      <path d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.739-8z"></path>
+    </svg>
+  </button>
+  <button type="button" class="video-btn-topo" id="videoBtnSairNex" aria-label="Sair">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="22" height="22" aria-hidden="true">
+      <line x1="18" y1="6" x2="6" y2="18"></line>
+      <line x1="6" y1="6" x2="18" y2="18"></line>
+    </svg>
+  </button>
+  </div>
+
+  <!-- Rodapé — Legenda cápsula + Publicar -->
+  <div id="videoLegendaRowNex">
+    <div class="video-legenda-capsula">
+      <textarea
+        id="legendaVideoMyDropsInput"
+        class="video-legenda-input"
+        maxlength="500"
+        placeholder="✍🏼 Legenda (opcional)"></textarea>
+      <span id="legendaVideoContadorMyDrops" class="video-legenda-contador">0/500</span>
+    </div>
+    <button type="button" id="videoBtnPublicarNex">Publicar</button>
+  </div>
+</div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- ============================================
+     LIBS EXTERNAS
+============================================ -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+<script>
+if (window.pdfjsLib) {
+  pdfjsLib.GlobalWorkerOptions.workerSrc =
+    "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+}
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<!-- Bibliotecas de QR Code -->
+<script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/browser-image-compression@2.0.2/dist/browser-image-compression.js"></script>
+<!-- FFmpeg removido (incompatível com Capacitor e path 404 no unpkg) -->
+
+<!-- ============================================
+     JS DO APP — 25- MÓDULOS
+============================================ -->
+<script defer src="./js/00-config.js"></script>
+<script defer src="./js/20-supabase.js"></script>
+<script defer src="./js/17-adapters.js"></script>
+<script defer src="./js/21-perfil-supabase.js"></script>
+<script defer src="./js/22-publicacoes-supabase.js"></script>
+<script defer src="./js/23-reacoes-supabase.js"></script>
+<script defer src="./js/24-visualizacoes-supabase.js"></script>
+<script defer src="./js/25-nex-supabase.js"></script>
+<script defer src="./js/26-reacoes-midia-supabase.js"></script>
+<script defer src="./js/16-visitas.js"></script>
+<script defer src="./js/27-feedback.js"></script>
+<script defer src="./js/01-auth.js"></script>
+<script defer src="./js/02-ui.js"></script>
+<script defer src="./js/03-utils.js"></script>
+<script defer src="./js/04-conversas.js"></script>
+<script defer src="./js/05-nex-chat.js"></script>
+<script defer src="./js/06-nex-midia.js"></script>
+<script defer src="./js/07-nex-album.js"></script>
+<script defer src="./js/08-perfil.js"></script>
+<script defer src="./js/09-conectados.js"></script>
+<script defer src="./js/18-sobre.js"></script>
+<script defer src="./js/10-adeptos.js"></script>
+<script defer src="./js/11-nearby.js?v=20261016"></script>
+<script defer src="./js/12-mydrops.js"></script>
+<script defer src="./js/13-editor.js"></script>
+<script defer src="./js/15-reacoes.js"></script>
+<script defer src="./js/19-mural.js"></script>
+<script defer src="./js/29-notas.js"></script>
+<script defer src="./js/30-foto.js"></script>
+<script defer src="./js/31-video.js"></script>
+<script defer src="./js/32-notificacoes-tabs.js"></script>
+<script defer src="./js/33-notificacoes-realtime.js"></script>
+<script defer src="./js/40-realtime-compartilhamentos.js"></script>
+<script defer src="./js/41-drops-vistos.js?v=20261016"></script>
+<script defer src="./js/42-sessao-unica.js"></script>
+<script defer src="./js/34-notificacoes-cards.js"></script>
+<script defer src="./js/36-push.js"></script>
+<script defer src="./js/14-init.js"></script>
+<!-- Script de selos (por último) -->
+<script defer src="./js/selos.js"></script>
+<script defer src="./js/28-history.js"></script>
+
+<!-- Tutorial interativo (por último) -->
+<script defer src="./js/35-tutorial.js"></script>
+<script defer src="./js/37-onboarding-viewers.js"></script>
+<script defer src="./js/38-nearby-scroll-continuo.js?v=20261016"></script>
+
+<!-- ============================================
+     ATUALIZAÇÃO AUTOMÁTICA DO SERVICE WORKER
+============================================ -->
+<script>
+
+  // ⚠️ REDE DE PROTEÇÃO CONTRA TELA BRANCA (v2 — com cooldown, sem loop)
+const CHAVE_RECUPERACAO = 'drops_ultima_recuperacao';
+const COOLDOWN_RECUPERACAO_MS = 60 * 1000;
+
+function recuperarAppNex() {
+  try {
+    const ultima = Number(sessionStorage.getItem(CHAVE_RECUPERACAO) || '0');
+    const agora = Date.now();
+
+    if (agora - ultima < COOLDOWN_RECUPERACAO_MS) {
+      console.warn('⚠️ Recuperação ignorada (cooldown ativo).');
+      return;
+    }
+
+    sessionStorage.setItem(CHAVE_RECUPERACAO, String(agora));
+    console.warn('⚠️ Falha crítica. Recarregando uma vez...');
+    setTimeout(() => window.location.reload(), 300);
+  } catch (e) {}
+}
+
+window.addEventListener('error', function(e) {
+  const msg = e.message || '';
+  if (
+    msg.includes('ChunkLoadError') ||
+    msg.includes('Importing a module script failed')
+  ) {
+    recuperarAppNex();
+  }
+}, true);
+
+  window.addEventListener('unhandledrejection', function(e) {
+    const motivo = e.reason?.message || String(e.reason || '');
+    if (motivo.includes('Failed to fetch') || motivo.includes('NetworkError') || motivo.includes('Load failed')) {
+      e.preventDefault(); 
+      console.warn('Rede falhou em background. O app vai continuar.');
+    }
+  });
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').then((reg) => {
+        // Verifica atualização a cada 60 segundos
+        setInterval(() => reg.update(), 60 * 1000);
+
+        // Detectou SW novo esperando
+        reg.addEventListener('updatefound', () => {
+          const novoSW = reg.installing;
+          if (!novoSW) return;
+
+          novoSW.addEventListener('statechange', () => {
+            if (novoSW.state === 'installed' && navigator.serviceWorker.controller) {
+              // Há versão nova pronta — ativa direto e recarrega
+              novoSW.postMessage('SKIP_WAITING');
+            }
+          });
+        });
+      });
+
+      // Quando o SW novo assumir, recarrega a página uma vez
+      let recarregando = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (recarregando) return;
+        recarregando = true;
+        window.location.reload();
+      });
+    });
+  }
+</script>
+
+</body>
+</html>

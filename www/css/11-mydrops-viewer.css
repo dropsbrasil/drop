@@ -1,0 +1,751 @@
+/* ============================================
+   11-MYDROPS-VIEWER.CSS
+   Viewer "Minhas publicações" (Layout Novo)
+============================================ */
+
+/* ============================================
+   VIEWER PRINCIPAL
+============================================ */
+
+.mydrops-publication-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  overflow: hidden;
+  background: #050b18;
+  box-sizing: border-box;
+}
+
+.mydrops-pub-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at top, rgba(143, 208, 255, 0.14), transparent 42%),
+    radial-gradient(circle at bottom, rgba(45, 140, 255, 0.12), transparent 45%),
+    linear-gradient(180deg, rgba(5, 11, 24, 0.86), rgba(5, 11, 24, 0.96));
+  pointer-events: none;
+  z-index: 0;
+}
+
+.mydrops-pub-shell {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  gap: 10px;
+  box-sizing: border-box;
+}
+
+/* ============================================
+   TOPBAR (3 LINHAS)
+============================================ */
+
+.mydrops-pub-topbar {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 2px 2px 4px;
+}
+
+.mydrops-pub-topbar-linha1 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 2px;
+}
+
+.mydrops-pub-voltar-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.mydrops-pub-contador {
+  color: #cbd5e1;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+  line-height: 1;
+}
+
+.mydrops-pub-voltar {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  border: none;
+  border-radius: 10px;
+  background: rgba(47, 140, 255, 0.85);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: filter 0.15s ease, transform 0.12s ease;
+  box-shadow: 0 4px 12px rgba(47, 140, 255, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  padding: 0;
+}
+
+.mydrops-pub-voltar:active {
+  transform: scale(0.92);
+  filter: brightness(1.08);
+}
+
+.mydrops-pub-titulo {
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.mydrops-pub-data {
+  color: #94a3b8;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.mydrops-pub-selos {
+  display: block;
+  font-size: 12px;
+  color: #cbd5e1;
+  font-weight: 700;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.mydrops-pub-selos .selos-origem {
+  display: inline-flex !important;
+  flex-wrap: nowrap !important;
+  justify-content: flex-start !important;
+  gap: 4px 8px !important;
+  margin-top: 0 !important;
+  overflow: hidden !important;
+  max-width: 100% !important;
+  white-space: nowrap !important;
+}
+
+/* ============================================
+   PALCO + PAPEL (A MÍDIA)
+   A correção principal está aqui: flex: 1 e min-height: 0
+============================================ */
+
+.mydrops-pub-palco {
+  flex: 1;
+  min-height: 0; /* Permite que o flex-1 encolha se necessário */
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mydrops-pub-papel {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  background: #000000;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.2), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.mydrops-pub-papel img,
+.mydrops-pub-papel video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: inherit;
+}
+
+.mydrops-pub-papel video {
+  z-index: 2;
+}
+/* ============================================
+   BARRA TOPO (Expandir e Cápsula de Autor)
+============================================ */
+
+.mydrops-pub-barra-topo {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.mydrops-pub-barra-topo > * {
+  pointer-events: auto;
+}
+
+.mydrops-pub-expandir {
+  position: static !important;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(12px) saturate(1.4);
+  -webkit-backdrop-filter: blur(12px) saturate(1.4);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 12px;
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.mydrops-pub-expandir:active {
+  transform: scale(0.92);
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.mydrops-pub-capsula-autor {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 12px 0 4px;
+  border-radius: 999px;
+  max-width: calc(100% - 60px);
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  border: 1px solid rgba(0, 0, 0, 0.55);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.mydrops-pub-capsula-autor-avatar {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #7c3aed, #60a5fa);
+  font-size: 14px;
+  font-weight: 900;
+  color: #ffffff;
+  flex-shrink: 0;
+  border: 1.5px solid rgba(0, 0, 0, 0.45);
+}
+
+.mydrops-pub-capsula-autor-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 50%;
+}
+
+.mydrops-pub-capsula-autor-texto {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+  min-width: 0;
+  line-height: 1.1;
+  overflow: hidden;
+}
+
+.mydrops-pub-capsula-autor-nome {
+  font-size: 12px;
+  font-weight: 800;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+  max-width: 160px;
+}
+
+.mydrops-pub-capsula-autor-user {
+  font-size: 10px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.75);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+  max-width: 160px;
+}
+
+.mydrops-pub-capsula-autor-icone {
+  width: 16px;
+  height: 16px;
+  min-width: 16px;
+  flex-shrink: 0;
+  opacity: 0.85;
+  color: #ffffff;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6));
+}
+
+/* ============================================
+   RODAPÉ (Cápsula de Legenda)
+============================================ */
+
+.mydrops-pub-rodape {
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-end; /* Alinha o botão e a cápsula embaixo */
+  gap: 8px;
+  min-height: 0;
+}
+
+.mydrops-pub-rodape-vazio {
+  flex: 1;
+  min-width: 0;
+}
+
+.mydrops-pub-capsula {
+  flex: 1;
+  min-width: 0;
+  background: #ffffff;
+  border: 1.5px solid #ffffff;
+  border-radius: 20px;
+  padding: 10px 14px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.3);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-sizing: border-box;
+  max-height: 34vh;
+  overflow: hidden;
+}
+
+.mydrops-pub-capsula-texto {
+  font-size: 14px;
+  font-weight: 600;
+  color: #111827;
+  line-height: 1.4;
+  margin: 0;
+  word-break: break-word;
+  white-space: pre-wrap;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.mydrops-pub-capsula-texto.expandido {
+  display: block;
+  -webkit-line-clamp: unset;
+  overflow-y: auto;
+  max-height: 30vh;
+  scrollbar-width: thin;
+}
+
+.mydrops-pub-capsula-ver-mais {
+  align-self: flex-start;
+  border: none;
+  background: transparent;
+  color: #2563eb;
+  font-size: 13px;
+  font-weight: 800;
+  font-style: italic;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  margin-top: 2px;
+  display: none;
+}
+
+.mydrops-pub-capsula-ver-mais.visivel {
+  display: inline-block;
+}
+
+/* ============================================
+   STATS E LIXEIRA
+============================================ */
+
+.mydrops-pub-stats-row {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 4px 0;
+}
+
+.mydrops-pub-stats-lista {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mydrops-pub-stat-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: none;
+  border-radius: 999px;
+  padding: 8px 14px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.12s ease;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.mydrops-pub-stat-btn:active {
+  transform: scale(0.95);
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.mydrops-pub-stat-btn[data-list="share"] {
+  display: none;
+}
+
+.mydrops-pub-stat-btn[data-list="share"] svg {
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 3px;
+}
+
+.mydrops-pub-trash-btn {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  border: none;
+  border-radius: 14px;
+  background: rgba(239, 68, 68, 0.2);
+  color: #fca5a5;
+  font-size: 20px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.12s ease;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  padding: 0;
+}
+
+.mydrops-pub-trash-btn:active {
+  transform: scale(0.92);
+  background: rgba(239, 68, 68, 0.35);
+}
+/* ============================================
+   MODO EXPANDIDO (TELA CHEIA)
+============================================ */
+
+.mydrops-publication-viewer.modo-expandido .mydrops-pub-topbar,
+.mydrops-publication-viewer.modo-expandido .mydrops-pub-rodape,
+.mydrops-publication-viewer.modo-expandido .mydrops-pub-stats-row {
+  display: none !important;
+}
+
+.mydrops-publication-viewer.modo-expandido .mydrops-pub-shell {
+  padding: 0;
+  gap: 0;
+  height: 100dvh;
+  max-height: 100dvh;
+}
+
+.mydrops-publication-viewer.modo-expandido .mydrops-pub-palco {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #000;
+  border-radius: 0;
+}
+
+.mydrops-publication-viewer.modo-expandido .mydrops-pub-papel {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  border-radius: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+  box-shadow: none;
+}
+
+.mydrops-publication-viewer.modo-expandido .mydrops-pub-papel img,
+.mydrops-publication-viewer.modo-expandido .mydrops-pub-papel video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain !important;
+  border-radius: 0;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.mydrops-publication-viewer.modo-expandido .mydrops-pub-expandir {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 100000;
+}
+
+/* ============================================
+   CARDS DE PUBLICAÇÃO (GRID)
+============================================ */
+
+.mydrops-publication-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #0f172a;
+  border: 1px solid rgba(255,255,255,.08);
+  box-shadow: 0 10px 24px rgba(0,0,0,.18);
+}
+
+.mydrops-publication-media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.mydrops-publication-media img,
+.mydrops-publication-media video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover !important;
+  background-color: #000 !important;
+}
+
+.mydrops-publication-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 8px;
+  background: linear-gradient(180deg, rgba(0,0,0,.14), rgba(0,0,0,.58));
+  color: #fff;
+}
+
+.mydrops-publication-top,
+.mydrops-publication-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.mydrops-publication-origem,
+.mydrops-publication-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 7px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 900;
+  background: rgba(255,255,255,.16);
+  backdrop-filter: blur(10px);
+}
+
+.mydrops-publication-badge.loop {
+  background: rgba(47,140,255,.88);
+}
+
+.mydrops-publication-date {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.15;
+  color: #fff;
+  -webkit-text-stroke: 0.4px #000;
+  text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+}
+
+/* Cápsula do Autor no Card (Compartilhamento) */
+.mydrops-publication-capsula-autor {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  z-index: 15;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  padding: 0 7px 0 3px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(10px) saturate(1.4);
+  -webkit-backdrop-filter: blur(10px) saturate(1.4);
+  border: 1px solid rgba(0, 0, 0, 0.5);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  pointer-events: none;
+  box-sizing: border-box;
+}
+
+.mydrops-publication-capsula-autor-avatar {
+  width: 18px;
+  height: 18px;
+  min-width: 18px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #7c3aed, #60a5fa);
+  font-size: 9px;
+  font-weight: 900;
+  color: #ffffff;
+  flex-shrink: 0;
+  border: 1px solid rgba(0, 0, 0, 0.4);
+}
+
+.mydrops-publication-capsula-autor-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 50%;
+}
+
+.mydrops-publication-capsula-autor-icone {
+  width: 11px;
+  height: 11px;
+  min-width: 11px;
+  flex-shrink: 0;
+  opacity: 0.9;
+  color: #ffffff;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5));
+}
+
+/* ============================================
+   MODAL DE LISTA (Views/Reações)
+============================================ */
+
+.mydrops-list-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483648;
+  background: rgba(0,0,0,.62);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.mydrops-list-modal-card {
+  width: min(100%, 520px);
+  max-height: 70vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: #0f172a;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 22px;
+  box-shadow: 0 24px 80px rgba(0,0,0,.45);
+  color: #fff;
+}
+
+.mydrops-list-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+.mydrops-list-modal-close {
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255,255,255,.08);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.mydrops-list-modal-body {
+  overflow: auto;
+}
+
+.mydrops-list-modal-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+}
+
+.mydrops-list-modal-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #1f2937;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 900;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.mydrops-list-modal-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.mydrops-list-modal-name {
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.mydrops-list-modal-empty {
+  padding: 20px 16px;
+  color: #cbd5e1;
+}

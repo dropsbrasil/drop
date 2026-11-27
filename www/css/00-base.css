@@ -1,0 +1,308 @@
+/* ============================================
+   00-BASE.CSS
+   Reset global, HTML, body, botões, telas
+
+   ⚠️ PADDING DUPLO CORRIGIDO:
+   - Removido body { padding-bottom: 72px }
+   - .screen agora usa calc + safe-area
+
+   Antes: body 72px + screen 95px = 167px de espaço vazio
+   Depois: só screen 95px + safe-area (valor correto)
+============================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100%;
+  background: #050b18;
+  color: #fff;
+  overflow-x: hidden;
+}
+
+/* ⚠️ CORREÇÃO: body NÃO tem mais padding-bottom (era a causa do vão vazio) */
+body {
+  /* padding-bottom: 72px; ← REMOVIDO */
+}
+
+button,
+textarea,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* ============================================
+   TELAS — PADDING COM SAFE-AREA
+============================================ */
+
+.screen {
+  display: none;
+  min-height: 100dvh;
+  background: #050b18;
+
+  /* ⚠️ CORREÇÃO: 95px + safe-area cobre tabbar + gesto de home */
+  padding: 18px 8px calc(95px + env(safe-area-inset-bottom, 0px));
+}
+
+.screen.active {
+  display: block;
+}
+
+/* ============================================
+   TÍTULOS SIMPLES
+============================================ */
+
+.simple-top {
+  margin-bottom: 18px;
+}
+
+.simple-top h1 {
+  font-size: 34px;
+  font-weight: 900;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.simple-top p {
+  font-size: 14px;
+  color: #94a3b8;
+}
+
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0 10px;
+}
+
+.section-title h3 {
+  font-size: 18px;
+}
+
+.section-title span {
+  font-size: 14px;
+  color: #94a3b8;
+}
+
+/* ============================================
+   SCROLLBAR ESCONDIDA
+============================================ */
+
+.mydrops-row::-webkit-scrollbar,
+.nearby-stories::-webkit-scrollbar,
+.viewer-track::-webkit-scrollbar,
+.chat-body::-webkit-scrollbar {
+  display: none;
+}
+
+/* ============================================
+   ESTADO VAZIO
+============================================ */
+
+.mydrops-empty-state {
+  margin: 18px 16px 0;
+  padding: 18px;
+  border-radius: 20px;
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.08);
+  color: #cbd5e1;
+  text-align: center;
+}
+
+/* ============================================
+   TABBAR FLUTUANTE (CÁPSULA DE VIDRO)
+============================================ */
+
+.tabbar {
+  position: fixed;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 32px);
+  max-width: 600px;
+  height: 58px;
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(24px) saturate(1.6);
+  -webkit-backdrop-filter: blur(24px) saturate(1.6);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50px;
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 4px 12px;
+  z-index: 999999;
+  box-sizing: border-box;
+}
+
+.tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  height: 48px;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: #cbd5e1;
+  cursor: pointer;
+  border-radius: 30px;
+  transition: all 0.3s ease;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-appearance: none;
+  appearance: none;
+  padding: 0;
+  box-sizing: border-box;
+  position: relative;
+  outline: none;
+}
+
+.tab svg {
+  width: 22px;
+  height: 22px;
+  stroke-width: 2;
+  display: block;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+.tab span {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.tab:active {
+  transform: scale(0.94);
+}
+
+.active-tab {
+  color: #ffffff;
+  background: rgba(59, 130, 246, 0.85);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* ============================================
+   ABAS DO NEX (Não lidas / Geral / Conectados)
+============================================ */
+
+.nex-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.nex-tab {
+  height: 46px;
+  border-radius: 16px;
+  background: #111827;
+  color: #94a3b8;
+  font-size: 14px;
+  font-weight: 800;
+  border: none;
+  cursor: pointer;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.active-nex-tab {
+  background: #2563eb;
+  color: #fff;
+}
+
+/* ============================================
+   PÁGINAS DO NEX
+============================================ */
+
+.nex-page {
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.active-nex-page {
+  display: flex;
+}
+
+/* ⚠️ Tab NEX com notificação (posicionado sobre o SVG) */
+.tab.tab-nex {
+  position: relative;
+}
+
+.tab.tab-nex.tem-notificacao {
+  color: #ffffff;
+  text-shadow: 0 0 12px rgba(37, 99, 235, 0.6);
+  transition: all 0.25s ease;
+}
+
+.tab.tab-nex.tem-notificacao svg {
+  transform: scale(1.1);
+  filter: drop-shadow(0 0 8px rgba(37, 99, 235, 0.6));
+}
+
+.tab.tab-nex.tem-notificacao::after {
+  content: '';
+  position: absolute;
+  top: 6px;
+  right: calc(50% - 18px);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ef4444;
+  box-shadow:
+    0 0 0 2px rgba(15, 23, 42, 0.9),
+    0 0 12px rgba(239, 68, 68, 0.9),
+    0 0 4px rgba(239, 68, 68, 0.6);
+  animation: pulsoNotificacaoNex 1.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* ============================================
+   ANIMAÇÃO DE PULSO (notificação)
+============================================ */
+
+@keyframes pulsoNotificacaoNex {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow:
+      0 0 0 2px rgba(15, 23, 42, 0.9),
+      0 0 12px rgba(239, 68, 68, 0.9),
+      0 0 4px rgba(239, 68, 68, 0.6);
+  }
+  50% {
+    transform: scale(1.2);
+    box-shadow:
+      0 0 0 2px rgba(15, 23, 42, 0.9),
+      0 0 20px rgba(239, 68, 68, 1),
+      0 0 8px rgba(239, 68, 68, 0.8);
+  }
+}
