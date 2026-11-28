@@ -2094,3 +2094,49 @@ window.abrirPdfNativo = async function(url) {
     window.open(url, '_system');
   }
 };
+
+// --- FIX DEFINITIVO: PDF NATIVO VIA FETCH E FILESYSTEM ---
+window.abrirPdfNativo = async function(url) {
+  if (!url) return;
+  
+  if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Filesystem && window.Capacitor.Plugins.FileOpener) {
+    const { Filesystem } = window.Capacitor.Plugins;
+    const { FileOpener } = window.Capacitor.Plugins;
+    
+    try {
+      console.log('Baixando PDF via fetch:', url);
+      const response = await fetch(url);
+      const blob = await response.blob();
+      
+      const base64 = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onloadend = () => resolve(reader.result.split(',')[1]);
+        reader.onerror = reject;
+        reader.readAsDataURL(blob);
+      });
+
+      const nomeArquivo = 'documento_' + Date.now() + '.pdf';
+      
+      const resultado = await Filesystem.writeFile({
+        path: nomeArquivo,
+        data: base64,
+        directory: 'CACHE',
+        recursive: true
+      });
+      
+      console.log('Arquivo salvo em:', resultado.uri);
+      
+      if (resultado && resultado.uri) {
+        await FileOpener.open({
+          filePath: resultado.uri,
+          contentType: 'application/pdf'
+        });
+      }
+    } catch (e) {
+      console.error('Erro ao abrir PDF:', e);
+      alert('Erro ao abrir arquivo: ' + e.message);
+    }
+  } else {
+    window.open(url, '_system');
+  }
+};
