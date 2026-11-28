@@ -2119,5 +2119,22 @@ window.addEventListener('error', function(e) {
   }
 </script>
 
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    if (window.Capacitor && window.Capacitor.Plugins) {
+      const { StatusBar } = window.Capacitor.Plugins;
+      if (StatusBar) {
+        StatusBar.setBackgroundColor({ color: '#333333' });
+        StatusBar.setStyle({ style: 'DARK' });
+      }
+      const { EdgeToEdge } = window.Capacitor.Plugins;
+      if (EdgeToEdge) {
+        EdgeToEdge.setBackgroundColor({ color: '#333333' });
+      }
+    }
+  });
+</script>
 </body>
+
 </html>
