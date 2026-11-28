@@ -1961,3 +1961,13 @@ window.abrirPdfNativo = function(url) {
     window.open(url, '_blank');
   }
 };
+
+// --- FIX 3: FORÇAR O PDF A ABRIR USANDO O VISUALIZADOR DO GOOGLE ---
+window.abrirPdfNativo = function(url) {
+  const viewerUrl = 'https://docs.google.com/viewer?url=' + encodeURIComponent(url) + '&embedded=true';
+  if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Browser) {
+    window.Capacitor.Plugins.Browser.open({ url: viewerUrl });
+  } else {
+    window.open(viewerUrl, '_blank');
+  }
+};

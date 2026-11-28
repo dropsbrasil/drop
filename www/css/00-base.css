@@ -422,3 +422,25 @@ body {
   display: flex !important;
   flex-direction: column !important;
 }
+
+/* FIX: Remove a faixa escura do topo do visualizador e mantém os botões flutuando */
+.nex-midia-viewer {
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+}
+
+.nex-midia-viewer .viewer-media {
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+  height: 100vh !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.nex-midia-viewer .viewer-media img,
+.nex-midia-viewer .viewer-media video {
+  max-width: 100% !important;
+  max-height: 100vh !important;
+  object-fit: contain !important;
+}
