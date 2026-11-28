@@ -610,3 +610,18 @@ body {
   bottom: env(safe-area-inset-bottom, 0px) !important;
   position: absolute !important; /* Garante que ela fique presa no fundo */
 }
+
+/* FIX DEFINITIVO: Capacitor 8 Safe Area */
+.mydrops-publication-viewer {
+  height: 100dvh !important;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box !important;
+}
+
+.mydrops-publication-bottom {
+  padding-bottom: calc(var(--safe-area-inset-bottom, 0px) + 15px) !important;
+  margin-bottom: 0 !important;
+  position: relative !important; 
+  flex-shrink: 0; 
+}
