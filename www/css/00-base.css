@@ -683,3 +683,42 @@ body {
   padding: 0 20px !important;
   min-height: 50px !important;
 }
+
+/* FIX FINO: Alinhamento do Cabeçalho e Botão X do Modal */
+.mydrops-list-modal-head {
+  display: flex !important;
+  align-items: flex-start !important; /* Alinha o título e o botão no TOPO */
+  justify-content: space-between !important;
+  padding: 20px !important; /* Espaçamento uniforme */
+  height: auto !important;
+}
+
+.mydrops-list-modal-head h3, 
+.mydrops-list-modal-head span,
+.mydrops-list-modal-head div:first-child {
+  /* Força o título a ficar no topo também */
+  margin-top: 0 !important;
+  line-height: 1.2 !important;
+}
+
+.mydrops-list-modal-close {
+  /* O Segredo do Círculo: */
+  display: flex !important;
+  align-items: center !important; /* Centraliza o X verticalmente no círculo */
+  justify-content: center !important; /* Centraliza o X horizontalmente no círculo */
+  
+  /* Garante o tamanho do círculo */
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 50% !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  
+  /* Remove qualquer posicionamento antigo que esteja quebrando */
+  position: static !important; 
+  margin: 0 !important;
+  padding: 0 !important;
+  
+  /* Ajusta o tamanho do X dentro do círculo */
+  font-size: 16px !important;
+  line-height: 1 !important;
+}
