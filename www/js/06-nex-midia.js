@@ -1891,3 +1891,63 @@ document.addEventListener('click', function(event) {
     }
   }
 });
+
+// --- CORREÇÃO CAPACITOR CAMERA PLUGIN (CÂMERA NATIVA) ---
+setTimeout(() => {
+  if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Camera) {
+    const { Camera } = window.Capacitor.Plugins;
+
+    window.abrirCameraFotoNex = async function() {
+      if (window.bloquearSeSilenciadoNex && window.bloquearSeSilenciadoNex()) {
+        if (window.fecharCameraMenuNex) window.fecharCameraMenuNex();
+        return;
+      }
+      if (window.fecharCameraMenuNex) window.fecharCameraMenuNex();
+      
+      try {
+        const photo = await Camera.getPhoto({
+          quality: 90,
+          allowEditing: false,
+          resultType: 'dataUrl',
+          source: 'CAMERA'
+        });
+        const res = await fetch(photo.dataUrl);
+        const blob = await res.blob();
+        const file = new File([blob], "foto_" + Date.now() + ".jpeg", { type: "image/jpeg" });
+        const dt = new DataTransfer();
+        dt.items.add(file);
+        const input = document.getElementById('inputCameraFotoNex');
+        if (input) {
+          input.files = dt.files;
+          input.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+      } catch (e) {
+        console.log('Câmera cancelada', e);
+      }
+    };
+
+    window.abrirCameraVideoNex = async function() {
+      if (window.bloquearSeSilenciadoNex && window.bloquearSeSilenciadoNex()) {
+        if (window.fecharCameraMenuNex) window.fecharCameraMenuNex();
+        return;
+      }
+      if (window.fecharCameraMenuNex) window.fecharCameraMenuNex();
+      
+      try {
+        const video = await Camera.recordVideo();
+        const res = await fetch(video.webPath);
+        const blob = await res.blob();
+        const file = new File([blob], "video_" + Date.now() + ".mp4", { type: blob.type });
+        const dt = new DataTransfer();
+        dt.items.add(file);
+        const input = document.getElementById('inputCameraVideoNex');
+        if (input) {
+          input.files = dt.files;
+          input.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+      } catch (e) {
+        console.log('Câmera de vídeo cancelada', e);
+      }
+    };
+  }
+}, 1000);
