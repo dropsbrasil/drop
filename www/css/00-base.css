@@ -597,3 +597,16 @@ body {
   padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 15px) !important;
   margin-bottom: 0 !important;
 }
+
+/* FIX DEFINITIVO: Barra inferior do MyDrops Viewer */
+.mydrops-publication-viewer {
+  height: 100dvh !important;
+  box-sizing: border-box !important;
+}
+
+.mydrops-publication-bottom {
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 15px) !important;
+  margin-bottom: 0 !important;
+  bottom: env(safe-area-inset-bottom, 0px) !important;
+  position: absolute !important; /* Garante que ela fique presa no fundo */
+}
