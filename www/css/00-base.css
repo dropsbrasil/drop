@@ -518,3 +518,28 @@ body {
 body {
   background-color: #0b111e !important;
 }
+
+/* FIX FORÇADO: Cobre as barras do sistema com cinza escuro */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: env(safe-area-inset-top, 24px); /* Altura da barra de status */
+  background-color: #333333 !important;
+  z-index: 9999999;
+  pointer-events: none;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: env(safe-area-inset-bottom, 24px); /* Altura da barra de navegação */
+  background-color: #333333 !important;
+  z-index: 9999999;
+  pointer-events: none;
+}
