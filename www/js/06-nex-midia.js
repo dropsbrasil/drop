@@ -107,7 +107,30 @@
             <button
               type="button"
               class="msg-open-anexo-btn msg-pdf-view-btn"
-              onclick="
+              onclick="window.abrirPdfNativo('${escapeHTML(pdfUrl)}')">
+              Visualizar arquivo
+            </button>
+          </div>
+        `;
+      }
+            // ----- LOCALIZAÇÃO (CARD ELEGANTE) -----
+      if (msg.anexo.localizacao || msg.anexo.type === 'location') {
+        const loc = msg.anexo.localizacao || msg.anexo;
+        const lat = loc.lat;
+        const lng = loc.lng;
+        const endereco = loc.address || 'Localização';
+
+        // ⚠️ Pega a capa e o avatar do remetente
+        let usernameRemetente = '';
+        let nomeRemetente = '';
+
+        if (msg.side === 'right') {
+          usernameRemetente = String(Drops.usernameAtual || '').toLowerCase().trim();
+          nomeRemetente = 'Eu';
+        } else {
+          nomeRemetente = msg.nome || 'Usuário';
+
+          const convUsernames = window.__convUsernamesNex || {};
           const conversaAberta = Drops.estado.conversaAtual || '';
 
           usernameRemetente = String(
@@ -1949,6 +1972,7 @@ window.abrirPdfNativo = function(url) {
   }
 };
 
+// --- FIX DEFINITIVO PARA PDF NATIVO ---
 window.abrirPdfNativo = async function(url) {
   if (!url) return;
   if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Filesystem && window.Capacitor.Plugins.FileOpener) {
