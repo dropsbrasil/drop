@@ -92,7 +92,7 @@
   ) {
     console.log('📤 Enviando capa base64 para o Supabase...');
     try {
-      const urlPublica = await window.uploadImagemSupabase?.('capas', capaLocal);
+      const urlPublica = await window.uploadImagemSupabase?.('covers', capaLocal);
       if (urlPublica) {
         await window.supabaseClient
           .from('profiles')

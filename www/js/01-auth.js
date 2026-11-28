@@ -638,7 +638,7 @@ async function aplicarCapaNex(event) {
 
     window.mostrarToastNex?.('Enviando capa...', 'info');
 
-    const urlPublica = await window.uploadImagemSupabase?.('capas', comprimido);
+    const urlPublica = await window.uploadImagemSupabase?.('covers', comprimido);
 
     if (!urlPublica) {
       if (capa) {
