@@ -780,3 +780,42 @@ body {
   font-size: 18px !important;
   color: #fff !important;
 }
+
+/* FIX FINAL 3: Esmagando o cabeçalho do modal */
+.mydrops-list-modal-head {
+  padding: 10px 20px !important; /* Reduz o espaço interno */
+  min-height: 50px !important; /* Reduz a altura mínima */
+  height: 50px !important; /* Força a altura exata */
+  display: flex !important;
+  align-items: center !important; /* Centraliza tudo no meio */
+  justify-content: space-between !important;
+  border-bottom: 1px solid rgba(255,255,255,0.08) !important;
+  box-sizing: border-box !important;
+}
+
+/* Remove qualquer margem que esteja empurrando o texto para baixo */
+.mydrops-list-modal-head h3,
+.mydrops-list-modal-head div:first-child {
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1 !important;
+  font-size: 17px !important; /* Um pouco menor para ficar proporcional */
+}
+
+/* Garante que o botão X continue redondo e centralizado */
+.mydrops-list-modal-close {
+  width: 32px !important;
+  height: 32px !important;
+  font-size: 16px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* Ajusta o corpo da lista para não ficar colado na linha */
+.mydrops-list-modal-body {
+  padding-top: 15px !important;
+  padding-bottom: calc(var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)) + 20px) !important;
+}
