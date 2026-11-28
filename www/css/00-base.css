@@ -722,3 +722,61 @@ body {
   font-size: 16px !important;
   line-height: 1 !important;
 }
+
+/* FIX FINAL: Modal Flutuante Inferior (Bottom Sheet) */
+.mydrops-list-modal {
+  /* Garante que o fundo escuro ocupe a tela toda, mas alinhe o card embaixo */
+  display: flex !important;
+  align-items: flex-end !important; /* Cola o card na parte de baixo */
+  justify-content: center !important;
+  padding: 0 !important;
+  padding-bottom: calc(var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)) + 15px) !important; /* Respiro da barra do celular */
+}
+
+.mydrops-list-modal-card {
+  /* O Card em si */
+  height: auto !important;
+  max-height: 80dvh !important; 
+  width: 100% !important;
+  max-width: 500px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  position: relative !important; 
+  border-radius: 20px 20px 0 0 !important; /* Arredonda só em cima */
+  margin-bottom: 0 !important; /* Remove margem extra do card, o padding do pai já resolve */
+  background-color: #0d1322 !important; /* Cor de fundo forçada para não ficar transparente */
+}
+
+.mydrops-list-modal-head {
+  /* Cabeçalho enxuto e alinhado */
+  display: flex !important;
+  align-items: center !important; /* Centraliza verticalmente os itens do header */
+  justify-content: space-between !important;
+  padding: 15px 20px !important; /* Padding mais equilibrado */
+  height: auto !important; /* Remove altura fixa se houver */
+  min-height: 60px !important; /* Altura mínima para não achatar */
+  border-bottom: 1px solid rgba(255,255,255,0.08) !important;
+  flex-shrink: 0 !important;
+}
+
+.mydrops-list-modal-head h3 {
+  margin: 0 !important;
+  font-size: 18px !important;
+  font-weight: bold !important;
+}
+
+.mydrops-list-modal-close {
+  /* Botão X perfeito */
+  display: flex !important;
+  align-items: center !important; 
+  justify-content: center !important; 
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 50% !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  position: static !important; 
+  margin: 0 !important;
+  padding: 0 !important;
+  font-size: 18px !important;
+  color: #fff !important;
+}
