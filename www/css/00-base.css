@@ -306,3 +306,13 @@ img {
       0 0 8px rgba(239, 68, 68, 0.8);
   }
 }
+/* FIX: Safe Area para Status Bar do Android */
+body {
+  padding-top: env(safe-area-inset-top, 0px) !important;
+  box-sizing: border-box !important;
+}
+
+/* Ajuste para a barra superior do app, se ela for fixa */
+.topbar, header, #topbar, .header {
+  padding-top: env(safe-area-inset-top, 0px) !important;
+}
