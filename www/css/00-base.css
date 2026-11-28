@@ -335,3 +335,12 @@ body {
   padding-top: env(safe-area-inset-top, 0px) !important;
   box-sizing: border-box !important;
 }
+
+/* FIX: Visualizador de Mídia (nex-midia-viewer) */
+.nex-midia-viewer {
+  padding-top: env(safe-area-inset-top, 0px) !important;
+  box-sizing: border-box !important;
+}
+.nex-midia-viewer .viewer-topbar {
+  padding-top: calc(env(safe-area-inset-top, 0px) + 10px) !important;
+}

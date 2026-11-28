@@ -1692,6 +1692,10 @@ async function enviarMsgNex() {
             };
           } else if (msgLocal.anexo.type === 'pdf') {
             tipo = 'pdf';
+            if (msgLocal.anexo._file && typeof window.uploadMidiaNexSupabase === 'function') {
+               const urlReal = await window.uploadMidiaNexSupabase(msgLocal.anexo._file, 'pdf');
+               if (urlReal) msgLocal.anexo.url = urlReal;
+            }
             mediaUrl = msgLocal.anexo.url || null;
             mediaMeta = {
               documento: msgLocal.anexo.documento || null,
@@ -1699,10 +1703,23 @@ async function enviarMsgNex() {
             };
           } else {
             tipo = msgLocal.anexo.type === 'video' ? 'video' : 'imagem';
+            if (msgLocal.anexo._file && typeof window.uploadMidiaNexSupabase === 'function') {
+               const urlReal = await window.uploadMidiaNexSupabase(msgLocal.anexo._file, tipo);
+               if (urlReal) msgLocal.anexo.url = urlReal;
+            }
             mediaUrl = msgLocal.anexo.url || null;
           }
         } else if (msgLocal.midias && msgLocal.midias.length) {
           tipo = 'album';
+          if (typeof window.uploadMidiaNexSupabase === 'function') {
+            for (let i = 0; i < msgLocal.midias.length; i++) {
+              const m = msgLocal.midias[i];
+              if (m._file) {
+                const urlReal = await window.uploadMidiaNexSupabase(m._file, m.type === 'video' ? 'video' : 'imagem');
+                if (urlReal) m.url = urlReal;
+              }
+            }
+          }
           mediaUrl = msgLocal.midias[0].url || null;
           mediaMeta = { midias: msgLocal.midias };
         }
