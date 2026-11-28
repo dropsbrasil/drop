@@ -1696,10 +1696,6 @@ async function enviarMsgNex() {
                const urlReal = await window.uploadMidiaNexSupabase(msgLocal.anexo._file, 'pdf');
                if (urlReal) msgLocal.anexo.url = urlReal;
             }
-            if (msgLocal.anexo._file && typeof window.uploadMidiaNexSupabase === 'function') {
-               const urlReal = await window.uploadMidiaNexSupabase(msgLocal.anexo._file, 'pdf');
-               if (urlReal) msgLocal.anexo.url = urlReal;
-            }
             mediaUrl = msgLocal.anexo.url || null;
             mediaMeta = {
               documento: msgLocal.anexo.documento || null,
