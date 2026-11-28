@@ -1877,3 +1877,17 @@ document.addEventListener('click', (e) => {
   console.log('📎 06-nex-midia.js completo (silenciamento aplicado em todos os fluxos de envio)');
 
 })();
+
+// Fechar menu de câmera ao clicar fora
+document.addEventListener('click', function(event) {
+  const menuCamera = document.getElementById('menuCameraLateralNex');
+  if (menuCamera && menuCamera.classList.contains('aberto')) {
+    if (!menuCamera.contains(event.target)) {
+      // Impede que o clique no botão que abre o menu o feche imediatamente
+      const isBotaoAbrir = event.target.closest('.anexo-item'); 
+      if (!isBotaoAbrir) {
+        fecharCameraMenuNex();
+      }
+    }
+  }
+});
