@@ -154,10 +154,6 @@ async function uploadImagemSupabase(bucket, fonte) {
   if (!window.supabaseClient || !fonte) return null;
 
   try {
-    const { data: { user } } = await window.supabaseClient.auth.getUser();
-    if (!user) return null;
-
-    // Aceita File, Blob ou dataURL
     let blob = null;
     if (fonte instanceof File || fonte instanceof Blob) {
       blob = fonte;
@@ -169,46 +165,61 @@ async function uploadImagemSupabase(bucket, fonte) {
       return null;
     }
 
-    // ⚠️ NOME FIXO — sobrescreve ao trocar (sem acumular)
-    const nomeBase = bucket === 'avatars' ? 'avatar' : 'capa';
-    const nomeArquivo = `${user.id}/${nomeBase}.jpg`;
+    const contentType = blob.type || 'image/jpeg';
+    const size = blob.size;
 
-    const { error: uploadError } = await window.supabaseClient.storage
-      .from(bucket)
-      .upload(nomeArquivo, blob, {
-        contentType: 'image/jpeg',
-        upsert: true,
-        cacheControl: '31536000'
-      });
+    const { data: { session } } = await window.supabaseClient.auth.getSession();
+    if (!session || !session.access_token) return null;
 
-    if (uploadError) {
-      console.error('Erro no upload:', uploadError);
+    const supabaseUrl = (window.Drops && window.Drops.SUPABASE_URL) ? window.Drops.SUPABASE_URL : window.supabaseClient.supabaseUrl;
+    const endpoint = supabaseUrl + '/functions/v1/Gerar-url-r2';
+
+    // 1. Pede a URL assinada para o R2
+    const respostaAssinatura = await fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + session.access_token
+      },
+      body: JSON.stringify({
+        folder: bucket, // 'avatars' ou 'capa'
+        contentType: contentType,
+        size: size
+      })
+    });
+
+    if (!respostaAssinatura.ok) {
+      console.error('Erro ao pedir URL assinada (Perfil):', respostaAssinatura.status);
       return null;
     }
 
-    const configTransform = bucket === 'avatars'
-      ? { width: 200, height: 200, resize: 'cover', quality: 75 }
-      : { width: 800, quality: 75 };
+    const dados = await respostaAssinatura.json();
+    if (!dados || !dados.uploadUrl || !dados.publicUrl) {
+      console.error('Edge Function (Perfil) não devolveu uploadUrl/publicUrl:', dados);
+      return null;
+    }
 
-    const { data: urlData } = window.supabaseClient.storage
-      .from(bucket)
-      .getPublicUrl(nomeArquivo, { transform: configTransform });
+    // 2. Faz o PUT direto no R2
+    const uploadR2 = await fetch(dados.uploadUrl, {
+      method: 'PUT',
+      headers: { 'Content-Type': contentType },
+      body: blob
+    });
 
-    // ⚠️ Cache buster — força o navegador a buscar versão nova
-    const urlFinal =
-      urlData.publicUrl +
-      (urlData.publicUrl.includes('?') ? '&' : '?') +
-      'v=' + Date.now();
+    if (!uploadR2.ok) {
+      console.error('Erro no PUT pro R2 (Perfil):', uploadR2.status);
+      return null;
+    }
 
-    console.log('☁️ Upload OK:', urlFinal);
-    return urlFinal;
+    console.log('☁️ Imagem de perfil enviada pro R2:', dados.publicUrl);
+    return dados.publicUrl;
   } catch (erro) {
     console.error('Erro no upload da imagem:', erro);
     return null;
   }
 }
 
-  async function atualizarPerfilSupabase() {
+async function atualizarPerfilSupabase() {
   if (!window.supabaseClient) return;
 
   try {
