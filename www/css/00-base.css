@@ -316,3 +316,9 @@ body {
 .topbar, header, #topbar, .header {
   padding-top: env(safe-area-inset-top, 0px) !important;
 }
+
+/* FIX: Safe Area para telas cheias e modais (Visualizador de Mídia) */
+#mediaViewer, .viewer-fullscreen, .modal-fullscreen, #nexViewer, .fullscreen-overlay {
+  padding-top: env(safe-area-inset-top, 0px) !important;
+  box-sizing: border-box !important;
+}
