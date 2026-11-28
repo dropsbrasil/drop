@@ -23,7 +23,9 @@
     "@capacitor/browser": "^8.0.5",
     "@capacitor/camera": "^8.2.7",
     "@capacitor/core": "^8.6.3",
-    "@capacitor/status-bar": "^8.0.4"
+    "@capacitor/filesystem": "^8.1.6",
+    "@capacitor/status-bar": "^8.0.4",
+    "@capawesome-team/capacitor-file-opener": "^8.1.1"
   },
   "devDependencies": {
     "@capacitor/cli": "^8.6.3"

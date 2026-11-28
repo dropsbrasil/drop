@@ -107,30 +107,7 @@
             <button
               type="button"
               class="msg-open-anexo-btn msg-pdf-view-btn"
-              onclick="window.abrirPdfNativo('${escapeHTML(pdfUrl)}')">
-              Visualizar arquivo
-            </button>
-          </div>
-        `;
-      }
-            // ----- LOCALIZAÇÃO (CARD ELEGANTE) -----
-      if (msg.anexo.localizacao || msg.anexo.type === 'location') {
-        const loc = msg.anexo.localizacao || msg.anexo;
-        const lat = loc.lat;
-        const lng = loc.lng;
-        const endereco = loc.address || 'Localização';
-
-        // ⚠️ Pega a capa e o avatar do remetente
-        let usernameRemetente = '';
-        let nomeRemetente = '';
-
-        if (msg.side === 'right') {
-          usernameRemetente = String(Drops.usernameAtual || '').toLowerCase().trim();
-          nomeRemetente = 'Eu';
-        } else {
-          nomeRemetente = msg.nome || 'Usuário';
-
-          const convUsernames = window.__convUsernamesNex || {};
+              onclick="
           const conversaAberta = Drops.estado.conversaAtual || '';
 
           usernameRemetente = String(
@@ -1969,5 +1946,32 @@ window.abrirPdfNativo = function(url) {
     window.Capacitor.Plugins.Browser.open({ url: viewerUrl });
   } else {
     window.open(viewerUrl, '_blank');
+  }
+};
+
+window.abrirPdfNativo = async function(url) {
+  if (!url) return;
+  if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Filesystem && window.Capacitor.Plugins.FileOpener) {
+    const { Filesystem, Directory } = window.Capacitor.Plugins;
+    const { FileOpener } = window.Capacitor.Plugins;
+    try {
+      const nomeArquivo = 'documento_' + Date.now() + '.pdf';
+      const resultado = await Filesystem.downloadFile({
+        url: url,
+        path: nomeArquivo,
+        directory: Directory.Cache
+      });
+      if (resultado && resultado.path) {
+        await FileOpener.open({
+          filePath: resultado.path,
+          contentType: 'application/pdf'
+        });
+      }
+    } catch (e) {
+      console.error('Erro ao abrir PDF:', e);
+      window.open(url, '_system');
+    }
+  } else {
+    window.open(url, '_blank');
   }
 };

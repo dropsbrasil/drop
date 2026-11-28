@@ -444,3 +444,73 @@ body {
   max-height: 100vh !important;
   object-fit: contain !important;
 }
+
+/* --- FIX DEFINITIVO: Visualizador de Mídia (Tela Cheia) --- */
+
+/* 1. O container principal ocupa a tela toda, sem barras */
+.nex-midia-viewer {
+  padding: 0 !important;
+  margin: 0 !important;
+  background-color: #000 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* 2. A barra superior fica invisível e flutuando */
+.nex-midia-viewer .viewer-topbar {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  z-index: 9999 !important;
+}
+
+/* 3. Botão Fechar (X) - Círculo perfeito e X centralizado */
+.nex-midia-viewer .viewer-close {
+  position: absolute !important;
+  top: calc(env(safe-area-inset-top, 0px) + 15px) !important;
+  right: 15px !important;
+  left: auto !important;
+  width: 44px !important;
+  height: 44px !important;
+  border-radius: 50% !important;
+  background: rgba(0, 0, 0, 0.7) !important;
+  color: #ffffff !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 22px !important;
+  font-family: Arial, sans-serif !important;
+  line-height: 1 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  z-index: 10000 !important;
+}
+
+/* 4. A imagem/vídeo fica centralizada na tela toda */
+.nex-midia-viewer .viewer-media {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  z-index: 1 !important;
+}
+
+.nex-midia-viewer .viewer-media img,
+.nex-midia-viewer .viewer-media video {
+  max-width: 100% !important;
+  max-height: 100vh !important;
+  object-fit: contain !important;
+}
