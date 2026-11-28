@@ -322,3 +322,16 @@ body {
   padding-top: env(safe-area-inset-top, 0px) !important;
   box-sizing: border-box !important;
 }
+
+/* FIX: Safe Area Geral para TODOS os visualizadores e modais do app */
+.viewer-perfil-nex, 
+#mediaViewer, 
+.viewer-fullscreen, 
+.modal-fullscreen, 
+#nexViewer, 
+.fullscreen-overlay,
+[class*="viewer"],
+[class*="modal"] {
+  padding-top: env(safe-area-inset-top, 0px) !important;
+  box-sizing: border-box !important;
+}
