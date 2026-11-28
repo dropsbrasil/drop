@@ -1972,30 +1972,25 @@ window.abrirPdfNativo = function(url) {
   }
 };
 
-// --- FIX DEFINITIVO PARA PDF NATIVO ---
+
+// --- FIX DEFINITIVO PARA PDF VIA NAVEGADOR ---
 window.abrirPdfNativo = async function(url) {
-  if (!url) return;
-  if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Filesystem && window.Capacitor.Plugins.FileOpener) {
-    const { Filesystem, Directory } = window.Capacitor.Plugins;
-    const { FileOpener } = window.Capacitor.Plugins;
+  if (!url) {
+    console.warn('URL do PDF vazia.');
+    return;
+  }
+  
+  // Tenta abrir usando o plugin Browser do Capacitor
+  if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Browser) {
     try {
-      const nomeArquivo = 'documento_' + Date.now() + '.pdf';
-      const resultado = await Filesystem.downloadFile({
-        url: url,
-        path: nomeArquivo,
-        directory: Directory.Cache
-      });
-      if (resultado && resultado.path) {
-        await FileOpener.open({
-          filePath: resultado.path,
-          contentType: 'application/pdf'
-        });
-      }
+      await window.Capacitor.Plugins.Browser.open({ url: url });
+      console.log('Navegador aberto com a URL do PDF');
     } catch (e) {
-      console.error('Erro ao abrir PDF:', e);
-      window.open(url, '_system');
+      console.error('Erro ao abrir no navegador:', e);
+      window.open(url, '_blank');
     }
   } else {
+    // Fallback para navegador web normal
     window.open(url, '_blank');
   }
 };
