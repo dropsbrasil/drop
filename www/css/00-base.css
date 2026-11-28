@@ -574,3 +574,26 @@ body {
   top: env(safe-area-inset-top, 24px) !important;
   margin-top: 0 !important;
 }
+
+/* FIX DEFINITIVO: Visualizador de Publicações (Minhas Publicações) */
+/* Força a tela a usar a altura dinâmica visível */
+.mydrops-viewer, 
+.publicacao-viewer, 
+.viewer-publicacao,
+[class*="mydrops-viewer"],
+[class*="publicacao-viewer"] {
+  height: 100dvh !important;
+  padding-bottom: env(safe-area-inset-bottom, 20px) !important;
+  box-sizing: border-box !important;
+}
+
+/* Empurra a barra de legenda/botões para cima da barra do sistema */
+.viewer-footer, 
+.viewer-legenda, 
+.publicacao-legenda, 
+.mydrops-legenda,
+.viewer-bottom-bar,
+.viewer-acoes {
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 15px) !important;
+  margin-bottom: 0 !important;
+}
