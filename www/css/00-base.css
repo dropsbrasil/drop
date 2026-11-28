@@ -546,8 +546,6 @@ body::after {
 
 /* FIX: Corrige a altura da tela para não empurrar os botões inferiores para fora */
 html, body {
-  height: 100dvh !important;
-  min-height: 100dvh !important;
   margin: 0 !important;
   padding: 0 !important;
 }
@@ -559,10 +557,20 @@ body {
 
 /* Ajusta a altura do visualizador de mídia e modais */
 .nex-midia-viewer, .modal-fullscreen, .viewer-fullscreen {
-  height: 100dvh !important;
 }
 
 /* Garante que a barra inferior do app (Perfil, Nearby, NEX) não fique cortada */
 .bottom-nav, .tab-bar, footer {
   padding-bottom: env(safe-area-inset-bottom, 0px) !important;
+}
+
+/* FIX DEFINITIVO: Empurra a topbar do app para baixo da barra de status */
+body {
+  padding-top: env(safe-area-inset-top, 24px) !important;
+}
+
+/* Se a topbar for fixa, garante que ela não suba para trás da barra */
+.topbar, header, #topbar, .header, .app-header {
+  top: env(safe-area-inset-top, 24px) !important;
+  margin-top: 0 !important;
 }
