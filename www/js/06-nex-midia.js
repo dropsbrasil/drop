@@ -107,30 +107,7 @@
             <button
               type="button"
               class="msg-open-anexo-btn msg-pdf-view-btn"
-              onclick="window.abrirPdfNativo('${escapeHTML(pdfUrl)}')">
-              Visualizar arquivo
-            </button>
-          </div>
-        `;
-      }
-            // ----- LOCALIZAÇÃO (CARD ELEGANTE) -----
-      if (msg.anexo.localizacao || msg.anexo.type === 'location') {
-        const loc = msg.anexo.localizacao || msg.anexo;
-        const lat = loc.lat;
-        const lng = loc.lng;
-        const endereco = loc.address || 'Localização';
-
-        // ⚠️ Pega a capa e o avatar do remetente
-        let usernameRemetente = '';
-        let nomeRemetente = '';
-
-        if (msg.side === 'right') {
-          usernameRemetente = String(Drops.usernameAtual || '').toLowerCase().trim();
-          nomeRemetente = 'Eu';
-        } else {
-          nomeRemetente = msg.nome || 'Usuário';
-
-          const convUsernames = window.__convUsernamesNex || {};
+              onclick="
           const conversaAberta = Drops.estado.conversaAtual || '';
 
           usernameRemetente = String(
@@ -1973,24 +1950,23 @@ window.abrirPdfNativo = function(url) {
 };
 
 
-// --- FIX DEFINITIVO PARA PDF VIA NAVEGADOR ---
+
+// --- FIX DEFINITIVO PARA PDF VIA NAVEGADOR EXTERNO ---
 window.abrirPdfNativo = async function(url) {
-  if (!url) {
-    console.warn('URL do PDF vazia.');
-    return;
-  }
   
-  // Tenta abrir usando o plugin Browser do Capacitor
-  if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Browser) {
-    try {
-      await window.Capacitor.Plugins.Browser.open({ url: url });
-      console.log('Navegador aberto com a URL do PDF');
-    } catch (e) {
-      console.error('Erro ao abrir no navegador:', e);
-      window.open(url, '_blank');
+  try {
+    // Tenta abrir no navegador externo usando o Capacitor Browser
+    if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Browser) {
+      await window.Capacitor.Plugins.Browser.open({ 
+        url: url,
+        presentationStyle: 'fullscreen'
+      });
+    } else {
+      // Força a abertura no navegador padrão do Android (Chrome)
+      window.open(url, '_system');
     }
-  } else {
-    // Fallback para navegador web normal
-    window.open(url, '_blank');
+  } catch (e) {
+    console.error('Erro no Browser plugin, tentando _system:', e);
+    window.open(url, '_system');
   }
 };
