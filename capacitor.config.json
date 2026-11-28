@@ -6,7 +6,7 @@
     "StatusBar": {
       "overlaysWebView": false,
       "style": "DARK",
-      "backgroundColor": "#050505"
+      "backgroundColor": "#333333"
     }
   }
 }
