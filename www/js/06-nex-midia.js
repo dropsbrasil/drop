@@ -2044,3 +2044,53 @@ window.abrirPdfNativo = async function(url) {
     window.open(url, '_system');
   }
 };
+
+// --- FIX DEFINITIVO: Baixa o PDF via Fetch e abre no leitor nativo ---
+window.abrirPdfNativo = async function(url) {
+  if (!url) return;
+  
+  if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Filesystem && window.Capacitor.Plugins.FileOpener) {
+    const { Filesystem, Directory } = window.Capacitor.Plugins;
+    const { FileOpener } = window.Capacitor.Plugins;
+    
+    try {
+      console.log('Baixando PDF via fetch:', url);
+      // 1. Baixa o arquivo usando o navegador
+      const response = await fetch(url);
+      const blob = await response.blob();
+      
+      // 2. Converte para Base64
+      const base64 = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onloadend = () => resolve(reader.result.split(',')[1]);
+        reader.onerror = reject;
+        reader.readAsDataURL(blob);
+      });
+
+      const nomeArquivo = 'documento_' + Date.now() + '.pdf';
+      
+      // 3. Salva no cache do celular
+      const resultado = await Filesystem.writeFile({
+        path: nomeArquivo,
+        data: base64,
+        directory: Directory.Cache
+      });
+      
+      // 4. Abre o arquivo usando o URI nativo
+      if (resultado && resultado.uri) {
+        console.log('Abrindo PDF no leitor nativo...');
+        await FileOpener.open({
+          filePath: resultado.uri,
+          contentType: 'application/pdf'
+        });
+      }
+    } catch (e) {
+      console.error('Erro ao abrir PDF:', e);
+      alert('Erro ao abrir arquivo: ' + e.message);
+      // Fallback: tenta abrir o link direto
+      window.open(url, '_system');
+    }
+  } else {
+    window.open(url, '_system');
+  }
+};
