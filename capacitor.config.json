@@ -3,10 +3,10 @@
   "appName": "Drop",
   "webDir": "www",
   "plugins": {
-    "EdgeToEdge": {
-      "backgroundColor": "#333333",
-      "navigationBarColor": "#333333",
-      "statusBarColor": "#333333"
+    "StatusBar": {
+      "overlaysWebView": false,
+      "style": "DARK",
+      "backgroundColor": "#333333"
     }
   }
 }

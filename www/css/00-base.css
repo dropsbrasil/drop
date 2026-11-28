@@ -515,10 +515,6 @@ body {
   object-fit: contain !important;
 }
 
-/* FIX DEFINITIVO: Cor das barras no modo Edge-to-Edge (Tela Cheia) */
-html {
-  background-color: #333333 !important;
-}
 body {
   background-color: #0b111e !important;
 }

@@ -25,8 +25,7 @@
     "@capacitor/core": "^8.6.3",
     "@capacitor/filesystem": "^8.1.6",
     "@capacitor/status-bar": "^8.0.4",
-    "@capawesome-team/capacitor-file-opener": "^8.1.1",
-    "@capawesome/capacitor-android-edge-to-edge-support": "^8.0.8"
+    "@capawesome-team/capacitor-file-opener": "^8.1.1"
   },
   "devDependencies": {
     "@capacitor/cli": "^8.6.3"
