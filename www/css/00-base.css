@@ -819,3 +819,62 @@ body {
   padding-top: 15px !important;
   padding-bottom: calc(var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)) + 20px) !important;
 }
+
+/* FIX FINAL 4: Card Flutuante com Respiro e Cantos Arredondados */
+.mydrops-list-modal {
+  /* Centraliza o card na tela em vez de colar no fundo */
+  display: flex !important;
+  align-items: center !important; /* Centraliza verticalmente */
+  justify-content: center !important; /* Centraliza horizontalmente */
+  padding: 20px !important; /* Respiro nas laterais e em cima */
+  padding-bottom: calc(var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)) + 20px) !important; /* Respiro na parte inferior */
+  box-sizing: border-box !important;
+}
+
+.mydrops-list-modal-card {
+  /* O Card em si */
+  width: 100% !important;
+  max-width: 400px !important; /* Não deixa o card ficar muito largo em tablets */
+  height: auto !important;
+  max-height: 85dvh !important; /* Ocupa no máximo 85% da tela */
+  display: flex !important;
+  flex-direction: column !important;
+  
+  /* Arredonda TODOS os cantos */
+  border-radius: 20px !important; 
+  
+  background-color: #0d1322 !important;
+  overflow: hidden !important; /* Garante que o conteúdo não saia dos cantos arredondados */
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5) !important; /* Sombra para dar profundidade */
+  margin: 0 !important;
+}
+
+/* Cabeçalho (mantendo o que já ajustamos) */
+.mydrops-list-modal-head {
+  display: flex !important;
+  align-items: center !important; 
+  justify-content: space-between !important;
+  padding: 15px 20px !important;
+  min-height: 60px !important;
+  border-bottom: 1px solid rgba(255,255,255,0.08) !important;
+  flex-shrink: 0 !important;
+}
+
+.mydrops-list-modal-close {
+  display: flex !important;
+  align-items: center !important; 
+  justify-content: center !important; 
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 50% !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  font-size: 16px !important;
+  margin: 0 !important;
+}
+
+.mydrops-list-modal-body {
+  padding: 20px !important;
+  overflow-y: auto !important;
+  flex: 1 !important; 
+  min-height: 0 !important; 
+}
