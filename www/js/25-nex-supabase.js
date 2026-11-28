@@ -1476,10 +1476,9 @@ async function processarMensagemRealtimeNex(msg) {
 // ⚠️ Vídeo sobe do tamanho original (bitrate controlado na gravação)
 // ============================================
 async function uploadMidiaNexSupabase(arquivo, tipo) {
-
+  if (!window.supabaseClient || !arquivo) return null;
   try {
     let blob = null;
-
     if (arquivo instanceof File || arquivo instanceof Blob) {
       if (arquivo.type.startsWith('image/') && window.comprimirImagemNex) {
         blob = await window.comprimirImagemNex(arquivo);
@@ -1490,27 +1489,20 @@ async function uploadMidiaNexSupabase(arquivo, tipo) {
       const res = await fetch(arquivo);
       blob = await res.blob();
     }
-
-      console.warn('uploadMidiaNexSupabase: blob inválido');
-      return null;
-    }
-
+    if (!blob || blob.size === 0) return null;
     const contentType = blob.type || 'application/octet-stream';
     const size = blob.size;
-
     const { data: { session } } = await window.supabaseClient.auth.getSession();
-      console.warn('uploadMidiaNexSupabase: sem sessão ativa');
-      return null;
-    }
-
+    if (!session || !session.access_token) return null;
+    
     const supabaseUrl = (window.Drops && window.Drops.SUPABASE_URL) ? window.Drops.SUPABASE_URL : window.supabaseClient.supabaseUrl;
-    const endpoint = `${supabaseUrl}/functions/v1/Gerar-url-r2`;
-
+    const endpoint = supabaseUrl + '/functions/v1/Gerar-url-r2';
+    
     const respostaAssinatura = await fetch(endpoint, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${session.access_token}`
+        'Authorization': 'Bearer ' + session.access_token
       },
       body: JSON.stringify({
         folder: 'nex',
@@ -1518,36 +1510,24 @@ async function uploadMidiaNexSupabase(arquivo, tipo) {
         size: size
       })
     });
-
-      const textoErro = await respostaAssinatura.text().catch(() => '');
-      console.error('Erro ao pedir URL assinada (Nex):', respostaAssinatura.status, textoErro);
-      return null;
-    }
-
+    if (!respostaAssinatura.ok) return null;
     const dados = await respostaAssinatura.json();
-      console.error('Edge Function (Nex) não devolveu uploadUrl/publicUrl:', dados);
-      return null;
-    }
-
+    if (!dados || !dados.uploadUrl || !dados.publicUrl) return null;
+    
     const uploadR2 = await fetch(dados.uploadUrl, {
       method: 'PUT',
       headers: { 'Content-Type': contentType },
       body: blob
     });
-
-      const textoErro = await uploadR2.text().catch(() => '');
-      console.error('Erro no PUT pro R2 (Nex):', uploadR2.status, textoErro);
-      return null;
-    }
-
+    if (!uploadR2.ok) return null;
+    
     console.log('☁️ Mídia Nex enviada pro R2:', dados.publicUrl);
     return dados.publicUrl;
   } catch (err) {
-    console.error('❌ Erro no upload NEX R2 (catch):', err);
+    console.error('❌ Erro no upload NEX R2:', err);
     return null;
   }
 }
-
     // ============================================
   
   // ============================================
