@@ -1476,209 +1476,80 @@ async function processarMensagemRealtimeNex(msg) {
 // ⚠️ Vídeo sobe do tamanho original (bitrate controlado na gravação)
 // ============================================
 async function uploadMidiaNexSupabase(arquivo, tipo) {
-  if (!window.supabaseClient || !arquivo) return null;
-
-  // ⚠️ COMPRESSÃO DE IMAGEM (browser-image-compression, OK no Capacitor)
-  if (arquivo instanceof File || arquivo instanceof Blob) {
-    if (arquivo.type.startsWith('image/') && window.comprimirImagemNex) {
-      arquivo = await window.comprimirImagemNex(arquivo);
-    }
-
-    // ⚠️ FFmpeg REMOVIDO — vídeo sobe do tamanho original.
-    // O bitrate é controlado na gravação (13-editor.js, 1.5 Mbps).
-  }
 
   try {
-    const { data: { user } } = await window.supabaseClient.auth.getUser();
-    if (!user) return null;
-
     let blob = null;
-    let extensao = 'bin';
-
-    function detectarExtensaoPorMime(mime, nomeArquivo) {
-      const m = String(mime || '').toLowerCase();
-      const nome = String(nomeArquivo || '').toLowerCase();
-
-      if (m.includes('video/mp4')) return 'mp4';
-      if (m.includes('video/webm')) return 'webm';
-      if (m.includes('video/quicktime')) return 'mov';
-      if (m.includes('video/ogg')) return 'ogv';
-      if (m.includes('video')) return 'mp4';
-
-      if (m.includes('audio/webm')) return 'weba';
-      if (m.includes('audio/mpeg') || m.includes('audio/mp3')) return 'mp3';
-      if (m.includes('audio/ogg')) return 'ogg';
-      if (m.includes('audio/wav')) return 'wav';
-      if (m.includes('audio')) return 'weba';
-
-      if (m.includes('image/png')) return 'png';
-      if (m.includes('image/jpeg') || m.includes('image/jpg')) return 'jpg';
-      if (m.includes('image/webp')) return 'webp';
-      if (m.includes('image/gif')) return 'gif';
-      if (m.includes('image')) return 'jpg';
-
-      if (m.includes('pdf')) return 'pdf';
-
-      if (nome.includes('.')) {
-        const ext = nome.split('.').pop();
-        if (ext && ext.length <= 5) return ext;
-      }
-
-      return 'bin';
-    }
 
     if (arquivo instanceof File || arquivo instanceof Blob) {
-      blob = arquivo;
-      extensao = detectarExtensaoPorMime(blob.type, arquivo.name);
-
-      console.log('📤 Upload via File/Blob:', {
-        mime: blob.type,
-        size: blob.size,
-        extensao
-      });
-    } else if (
-      typeof arquivo === 'string' &&
-      /^(blob:|https?:)/.test(arquivo)
-    ) {
-      let res;
-
-      try {
-        res = await fetch(arquivo);
-      } catch (fetchErr) {
-        console.error(
-          '❌ fetch falhou (blob URL revogada?):',
-          arquivo.slice(0, 80),
-          fetchErr
-        );
-        return null;
+      if (arquivo.type.startsWith('image/') && window.comprimirImagemNex) {
+        blob = await window.comprimirImagemNex(arquivo);
+      } else {
+        blob = arquivo;
       }
-
-      if (!res.ok) {
-        console.error('❌ fetch status', res.status, 'para', arquivo.slice(0, 80));
-        return null;
-      }
-
-      blob = await res.blob();
-      extensao = detectarExtensaoPorMime(blob.type, '');
-
-      console.log('📤 Upload via URL:', {
-        url: arquivo.slice(0, 80),
-        mime: blob.type,
-        size: blob.size,
-        extensao
-      });
-    } else if (typeof arquivo === 'string' && arquivo.startsWith('data:')) {
+    } else if (typeof arquivo === 'string') {
       const res = await fetch(arquivo);
       blob = await res.blob();
-      extensao = detectarExtensaoPorMime(blob.type, '');
-
-      console.log('📤 Upload via DataURL:', {
-        mime: blob.type,
-        size: blob.size,
-        extensao
-      });
     }
 
-    if (!blob) {
-      console.warn('⚠️ Tipo de arquivo não suportado:', arquivo);
+      console.warn('uploadMidiaNexSupabase: blob inválido');
       return null;
     }
 
-    if (blob.size === 0) {
-      console.error('❌ Blob vazio — nada pra enviar');
+    const contentType = blob.type || 'application/octet-stream';
+    const size = blob.size;
+
+    const { data: { session } } = await window.supabaseClient.auth.getSession();
+      console.warn('uploadMidiaNexSupabase: sem sessão ativa');
       return null;
     }
 
-    const nomeArquivo = `${user.id}/${Date.now()}_${Math.random()
-      .toString(36)
-      .slice(2, 8)}.${extensao}`;
+    const supabaseUrl = (window.Drops && window.Drops.SUPABASE_URL) ? window.Drops.SUPABASE_URL : window.supabaseClient.supabaseUrl;
+    const endpoint = `${supabaseUrl}/functions/v1/Gerar-url-r2`;
 
-    let contentType = blob.type;
+    const respostaAssinatura = await fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${session.access_token}`
+      },
+      body: JSON.stringify({
+        folder: 'nex',
+        contentType: contentType,
+        size: size
+      })
+    });
 
-    if (
-      !contentType ||
-      contentType === 'application/octet-stream' ||
-      contentType === ''
-    ) {
-      if (extensao === 'jpg' || extensao === 'jpeg') {
-        contentType = 'image/jpeg';
-      } else if (extensao === 'png') {
-        contentType = 'image/png';
-      } else if (extensao === 'webp') {
-        contentType = 'image/webp';
-      } else if (extensao === 'gif') {
-        contentType = 'image/gif';
-      } else if (extensao === 'mp4') {
-        contentType = 'video/mp4';
-      } else if (extensao === 'mov') {
-        contentType = 'video/quicktime';
-      } else if (extensao === 'webm') {
-        contentType = 'video/webm';
-      } else if (extensao === 'weba') {
-        contentType = 'audio/webm';
-      } else if (extensao === 'mp3') {
-        contentType = 'audio/mpeg';
-      } else if (extensao === 'ogg') {
-        contentType = 'audio/ogg';
-      } else if (extensao === 'wav') {
-        contentType = 'audio/wav';
-      } else if (extensao === 'pdf') {
-        contentType = 'application/pdf';
-      } else {
-        contentType = 'application/octet-stream';
-      }
-    }
-
-    const { data: uploadData, error: uploadError } =
-      await window.supabaseClient.storage
-        .from('nex')
-        .upload(nomeArquivo, blob, {
-          contentType: contentType,
-          upsert: false,
-          cacheControl: '31536000'
-   });
-
-      if (uploadError) {
-        console.error('❌ Erro no upload do NEX:', {
-          message: uploadError.message,
-          statusCode: uploadError.statusCode,
-          bucket: 'nex',
-          nomeArquivo,
-          contentType,
-          extensao,
-          tamanhoBlob: blob.size
-        });
-
-        if (typeof window.mostrarToastNex === 'function') {
-          window.mostrarToastNex(
-            'Erro no upload: ' + (uploadError.message || 'desconhecido'),
-            'erro',
-            6000
-          );
-        }
-
-        return null;
-      }
-
-      let configTransform = undefined;
-      if (extensao === 'jpg' || extensao === 'jpeg' || extensao === 'png' || extensao === 'webp') {
-        configTransform = { width: 400, quality: 70 };
-      }
-
-      const { data: urlData } = window.supabaseClient.storage
-        .from('nex')
-        .getPublicUrl(nomeArquivo, configTransform ? { transform: configTransform } : undefined);
-
-      console.log('☁️ Upload NEX OK:', urlData.publicUrl);
-      return urlData.publicUrl;
-    } catch (err) {
-      console.error('❌ Erro no upload (catch):', err);
+      const textoErro = await respostaAssinatura.text().catch(() => '');
+      console.error('Erro ao pedir URL assinada (Nex):', respostaAssinatura.status, textoErro);
       return null;
     }
+
+    const dados = await respostaAssinatura.json();
+      console.error('Edge Function (Nex) não devolveu uploadUrl/publicUrl:', dados);
+      return null;
+    }
+
+    const uploadR2 = await fetch(dados.uploadUrl, {
+      method: 'PUT',
+      headers: { 'Content-Type': contentType },
+      body: blob
+    });
+
+      const textoErro = await uploadR2.text().catch(() => '');
+      console.error('Erro no PUT pro R2 (Nex):', uploadR2.status, textoErro);
+      return null;
+    }
+
+    console.log('☁️ Mídia Nex enviada pro R2:', dados.publicUrl);
+    return dados.publicUrl;
+  } catch (err) {
+    console.error('❌ Erro no upload NEX R2 (catch):', err);
+    return null;
+  }
 }
+
+    // ============================================
   
-  // ============================================
-  // NOTIFICAÇÃO DE MENSAGEM NOVA
   // ============================================
   function notificarMensagemNovaNex(nomeContato, mensagem) {
   if (!mensagem) return;
