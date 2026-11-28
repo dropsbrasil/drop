@@ -409,3 +409,16 @@ body {
   font-size: 14px !important;
   z-index: 10000 !important;
 }
+
+/* FIX: Forçar o visualizador a ficar acima do chat e de qualquer outra tela */
+.nex-midia-viewer {
+  z-index: 2147483647 !important; 
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  background: #000 !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
