@@ -625,3 +625,61 @@ body {
   position: relative !important; 
   flex-shrink: 0; 
 }
+
+/* FIX CIRÚRGICO: Modal de Lista (Reações/Compartilhamento) */
+.mydrops-list-modal {
+  /* Sobrescreve o fundo escuro para centralizar o card */
+  display: flex !important;
+  align-items: center !important; /* Centraliza verticalmente */
+  justify-content: center !important; /* Centraliza horizontalmente */
+  padding: 20px !important;
+}
+
+.mydrops-list-modal-card {
+  /* Define uma altura máxima para não estourar a tela */
+  height: auto !important;
+  max-height: 80dvh !important; 
+  width: 100% !important;
+  max-width: 500px !important; /* Limita a largura em telas grandes */
+  display: flex !important;
+  flex-direction: column !important;
+  position: relative !important; /* Necessário para o botão X */
+  border-radius: 20px !important;
+  /* Respeita a safe area no final do card */
+  padding-bottom: calc(var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)) + 10px) !important;
+  margin-bottom: 20px !important;
+}
+
+.mydrops-list-modal-head {
+  /* Garante que o cabeçalho não seja esmagado */
+  flex-shrink: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 15px 20px !important;
+}
+
+.mydrops-list-modal-close {
+  /* Força o botão X a ficar no canto superior direito do HEADER */
+  position: relative !important; /* Removido o absolute que estava deslocando */
+  top: auto !important;
+  right: auto !important;
+  margin: 0 !important;
+  flex-shrink: 0 !important;
+  /* Tamanho e estilo */
+  width: 32px !important;
+  height: 32px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: rgba(255,255,255,0.1) !important;
+  border-radius: 50% !important;
+}
+
+.mydrops-list-modal-body {
+  /* Permite que a lista role se for muito grande */
+  flex: 1 !important;
+  overflow-y: auto !important;
+  padding: 0 20px !important;
+  min-height: 50px !important;
+}
