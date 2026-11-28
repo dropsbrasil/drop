@@ -107,7 +107,7 @@
             <button
               type="button"
               class="msg-open-anexo-btn msg-pdf-view-btn"
-              onclick="window.open('${escapeHTML(pdfUrl)}','_blank')">
+              onclick="window.abrirPdfNativo('${escapeHTML(pdfUrl)}')">
               Visualizar arquivo
             </button>
           </div>
@@ -1951,3 +1951,13 @@ setTimeout(() => {
     };
   }
 }, 1000);
+
+
+// --- CORREÇÃO PARA ABRIR PDF NO ANDROID ---
+window.abrirPdfNativo = function(url) {
+  if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Browser) {
+    window.Capacitor.Plugins.Browser.open({ url: url });
+  } else {
+    window.open(url, '_blank');
+  }
+};
