@@ -2010,3 +2010,37 @@ window.abrirPdfNativo = function(url) {
     window.open(url, '_system');
   }
 };
+
+// --- FIX DEFINITIVO PARA PDF (SOBRESCREVE A FUNÇÃO ANTIGA) ---
+window.abrirPdfNativo = async function(url) {
+  if (!url) return;
+  
+  if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Filesystem && window.Capacitor.Plugins.FileOpener) {
+    const { Filesystem, Directory } = window.Capacitor.Plugins;
+    const { FileOpener } = window.Capacitor.Plugins;
+    
+    try {
+      const nomeArquivo = 'documento_' + Date.now() + '.pdf';
+      console.log('Baixando PDF para:', nomeArquivo);
+      
+      const resultado = await Filesystem.downloadFile({
+        url: url,
+        path: nomeArquivo,
+        directory: Directory.Cache
+      });
+      
+      if (resultado && resultado.path) {
+        console.log('Abrindo arquivo nativo...');
+        await FileOpener.open({
+          filePath: resultado.path,
+          contentType: 'application/pdf'
+        });
+      }
+    } catch (e) {
+      console.error('Erro ao abrir PDF nativo:', e);
+      window.open(url, '_system');
+    }
+  } else {
+    window.open(url, '_system');
+  }
+};
