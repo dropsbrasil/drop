@@ -878,3 +878,66 @@ body {
   flex: 1 !important; 
   min-height: 0 !important; 
 }
+
+/* FIX FINAL 5: Bottom Sheet Dinâmico (Cresce para cima) */
+.mydrops-list-modal {
+  /* Alinha o card no fundo da tela */
+  display: flex !important;
+  align-items: flex-end !important; 
+  justify-content: center !important;
+  padding: 20px !important; 
+  padding-bottom: calc(var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)) + 20px) !important;
+  box-sizing: border-box !important;
+}
+
+.mydrops-list-modal-card {
+  /* O Segredo: height auto para não esticar vazio, max-height para não vazar */
+  height: auto !important; 
+  max-height: 85dvh !important; 
+  width: 100% !important;
+  max-width: 400px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  border-radius: 20px !important; 
+  background-color: #0d1322 !important;
+  overflow: hidden !important; 
+  margin: 0 !important;
+}
+
+.mydrops-list-modal-head {
+  /* Remove qualquer altura fixa ou min-height que esteja criando espaço vazio */
+  padding: 15px 20px !important; 
+  height: auto !important; 
+  min-height: auto !important; 
+  display: flex !important;
+  align-items: center !important; 
+  justify-content: space-between !important;
+  border-bottom: 1px solid rgba(255,255,255,0.08) !important;
+  flex-shrink: 0 !important; /* Impede o cabeçalho de ser esmagado */
+}
+
+.mydrops-list-modal-head h3 {
+  margin: 0 !important;
+  font-size: 17px !important;
+  line-height: 1.2 !important; /* Gruda o texto na linha */
+}
+
+.mydrops-list-modal-close {
+  display: flex !important;
+  align-items: center !important; 
+  justify-content: center !important; 
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 50% !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  font-size: 16px !important;
+  margin: 0 !important;
+}
+
+.mydrops-list-modal-body {
+  /* O corpo dita o tamanho do card. Se tiver vazio, fica pequeno. */
+  padding: 20px !important;
+  overflow-y: auto !important; /* Rola se a lista for muito grande */
+  flex: 0 1 auto !important; /* Não estica para preencher espaço vazio */
+  min-height: 0 !important; 
+}
