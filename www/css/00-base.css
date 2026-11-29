@@ -941,3 +941,43 @@ body {
   flex: 0 1 auto !important; /* Não estica para preencher espaço vazio */
   min-height: 0 !important; 
 }
+
+/* FIX FINAL 6: Esmagar o cabeçalho à força */
+.mydrops-list-modal-head {
+  padding: 0 20px !important; /* Remove todo padding vertical */
+  height: 60px !important; /* Fixa a altura do cabeçalho em 60px */
+  min-height: 60px !important;
+  max-height: 60px !important; /* Impede de crescer */
+  display: flex !important;
+  align-items: center !important; /* Centraliza o conteúdo verticalmente */
+  justify-content: space-between !important;
+  border-bottom: 1px solid rgba(255,255,255,0.08) !important;
+  box-sizing: border-box !important;
+  flex-shrink: 0 !important;
+  margin: 0 !important;
+}
+
+.mydrops-list-modal-head > * {
+  /* Remove qualquer margem ou altura dos filhos (texto e botão) */
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  align-self: center !important;
+}
+
+.mydrops-list-modal-head h3 {
+  margin: 0 !important;
+  padding: 0 !important;
+  font-size: 18px !important;
+  line-height: 1 !important;
+  font-weight: bold !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+.mydrops-list-modal-close {
+  position: relative !important;
+  top: auto !important;
+  right: auto !important;
+  margin: 0 !important;
+  flex-shrink: 0 !important;
+}
