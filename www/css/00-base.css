@@ -1466,3 +1466,37 @@ body {
   gap: 4px !important;
   color: #fff !important;
 }
+
+/* REMOVER DATA E HORA DAS MINIATURAS */
+.mydrops-publication-date {
+  display: none !important;
+}
+
+/* Garante que o botão de reações continue no canto direito */
+.mydrops-publication-bottom {
+  display: contents !important;
+}
+
+.mydrops-publication-overlay .mydrops-pub-stat-btn,
+.mydrops-publication-bottom > *:not(.mydrops-publication-date) {
+  position: absolute !important;
+  bottom: 10px !important;
+  right: 10px !important;
+  top: auto !important;
+  left: auto !important;
+  z-index: 20 !important;
+  margin: 0 !important;
+
+  background: rgba(15, 23, 42, 0.6) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 20px !important;
+  padding: 4px 8px !important;
+  
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  color: #fff !important;
+}
