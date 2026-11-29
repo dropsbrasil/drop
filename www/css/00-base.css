@@ -1183,3 +1183,44 @@ body {
   border-radius: 6px !important;
   margin: 0 !important;
 }
+
+/* FIX DEFINITIVO: Data no canto inferior esquerdo com efeito de vidro */
+.mydrops-publication-overlay {
+  justify-content: flex-start !important;
+}
+
+/* Topo: Selos */
+.mydrops-publication-top {
+  position: absolute !important;
+  top: 8px !important;
+  left: 8px !important;
+  right: 8px !important;
+  width: auto !important;
+  z-index: 10 !important;
+}
+
+/* Fundo: Data (Limitado ao canto esquerdo) */
+.mydrops-publication-bottom {
+  position: absolute !important;
+  bottom: 8px !important;
+  left: 8px !important;
+  right: auto !important; /* O segredo está aqui: impede de esticar para a direita */
+  width: auto !important;
+  z-index: 10 !important;
+  display: flex !important;
+}
+
+/* A Data (Efeito Vidro Embaçado) */
+.mydrops-publication-date {
+  /* Efeito Glassmorphism */
+  background: rgba(15, 23, 42, 0.45) !important; /* Preto/Azul bem transparente */
+  backdrop-filter: blur(8px) !important; /* Desfoque de fundo */
+  -webkit-backdrop-filter: blur(8px) !important; /* Suporte para WebView */
+  border: 1px solid rgba(255, 255, 255, 0.2) !important; /* Borda de vidro */
+  border-radius: 8px !important;
+  
+  /* Ajustes de tamanho */
+  padding: 4px 8px !important;
+  margin: 0 !important;
+  width: fit-content !important; /* Força a caixinha a ter o tamanho exato do texto */
+}
