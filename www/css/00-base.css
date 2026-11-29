@@ -1381,3 +1381,88 @@ body {
   pointer-events: auto;
   margin: 0 !important;
 }
+
+/* =========================================
+   LAYOUT DEFINITIVO: DATA ESQUERDA, REAÇÕES DIREITA
+   ========================================= */
+
+/* 1. O Card inteiro é o mapa de referência */
+.mydrops-publication-overlay {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important; 
+}
+
+/* 2. Selos do Topo (Vídeo, 13h) */
+.mydrops-publication-top {
+  position: absolute !important;
+  top: 8px !important;
+  left: 8px !important;
+  right: 8px !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  z-index: 10 !important;
+}
+
+/* 3. Data e Hora - Canto Inferior ESQUERDO */
+.mydrops-publication-date {
+  position: absolute !important;
+  bottom: 10px !important;
+  left: 10px !important;
+  top: auto !important;
+  right: auto !important;
+  z-index: 20 !important;
+
+  /* Efeito de Vidro (Glassmorphism) */
+  background: rgba(15, 23, 42, 0.6) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 8px !important;
+  padding: 4px 8px !important;
+  margin: 0 !important;
+  width: fit-content !important;
+
+  /* Texto */
+  color: #fff !important;
+  font-size: 10px !important;
+  line-height: 1.2 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  text-shadow: none !important;
+  -webkit-text-stroke: 0 !important;
+}
+
+/* 4. Destrói a caixa do fundo para soltar o botão de reação */
+.mydrops-publication-bottom {
+  display: contents !important;
+}
+
+/* 5. Botão de Reações - Canto Inferior DIREITO */
+/* Pega o botão (seja ele com classe stat-btn ou o que sobrou no bottom) */
+.mydrops-publication-overlay .mydrops-pub-stat-btn,
+.mydrops-publication-bottom > *:not(.mydrops-publication-date) {
+  position: absolute !important;
+  bottom: 10px !important;
+  right: 10px !important;
+  top: auto !important;
+  left: auto !important;
+  z-index: 20 !important;
+  margin: 0 !important;
+
+  /* Efeito de Vidro para o botão de reação combinar */
+  background: rgba(15, 23, 42, 0.6) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 20px !important;
+  padding: 4px 8px !important;
+  
+  /* Alinhamento interno do botão */
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  color: #fff !important;
+}
