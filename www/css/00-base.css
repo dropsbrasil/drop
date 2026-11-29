@@ -1078,3 +1078,21 @@ body {
   /* Garante que o botão de expandir/minimizar não cole no teto */
   margin-top: 5px !important;
 }
+
+/* FIX TELA CHEIA: Forçando margem fixa no topo */
+.mydrops-publication-viewer.modo-expandido {
+  padding-top: 50px !important; /* Valor fixo para descer a imagem e o botão */
+  box-sizing: border-box !important;
+}
+
+.mydrops-publication-viewer.modo-expandido .mydrops-pub-topbar {
+  margin-top: 0 !important;
+  padding-top: 10px !important;
+  position: relative !important;
+  z-index: 9999 !important; 
+}
+
+.mydrops-publication-viewer.modo-expandido .mydrops-pub-expandir {
+  margin-top: 10px !important;
+  margin-right: 10px !important;
+}
