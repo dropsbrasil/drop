@@ -1271,3 +1271,61 @@ body {
   font-size: 10px !important;
   line-height: 1.2 !important;
 }
+
+/* =========================================
+   FIX ULTRA DEFINITIVO (SEM CHUTES)
+   ========================================= */
+
+/* 1. Garante que a imagem é o mapa de referência */
+.mydrops-publication-overlay {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important; /* Mata o flexbox do meio */
+}
+
+/* 2. Trava o topo (Vídeo, 13h) no lugar */
+.mydrops-publication-top {
+  position: absolute !important;
+  top: 8px !important;
+  left: 8px !important;
+  right: 8px !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  z-index: 20 !important;
+}
+
+/* 3. O SEGREDO: Destrói a div do fundo para a data soltar */
+.mydrops-publication-bottom {
+  display: contents !important; 
+}
+
+/* 4. Crava a data no canto inferior esquerdo com Vidro Embaçado */
+.mydrops-publication-date {
+  position: absolute !important;
+  bottom: 8px !important; /* Cravado no chão */
+  left: 8px !important;   /* Cravado na esquerda */
+  right: auto !important; /* Não estica para a direita */
+  top: auto !important;   /* Ignora o centro */
+  
+  width: fit-content !important;
+  z-index: 20 !important;
+  
+  /* Efeito de Vidro Embaçado */
+  background: rgba(15, 23, 42, 0.5) !important; 
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 6px !important;
+  padding: 4px 8px !important;
+  margin: 0 !important;
+  
+  /* Texto limpo */
+  color: #fff !important;
+  font-size: 10px !important;
+  line-height: 1.2 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  text-shadow: none !important;
+  -webkit-text-stroke: 0 !important;
+}
