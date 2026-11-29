@@ -1096,3 +1096,14 @@ body {
   margin-top: 10px !important;
   margin-right: 10px !important;
 }
+
+/* FIX DEFINITIVO TELA CHEIA */
+.mydrops-publication-viewer.modo-expandido .mydrops-pub-palco {
+  padding-top: 40px !important; 
+  padding-bottom: 20px !important;
+  box-sizing: border-box !important;
+}
+
+.mydrops-publication-viewer.modo-expandido .mydrops-pub-expandir {
+  top: 50px !important; 
+}
