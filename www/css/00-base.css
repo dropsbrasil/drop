@@ -1107,3 +1107,21 @@ body {
 .mydrops-publication-viewer.modo-expandido .mydrops-pub-expandir {
   top: 50px !important; 
 }
+
+/* FIX: Cravar data e hora no rodapé das miniaturas */
+.mydrops-publication-overlay {
+  justify-content: flex-start !important;
+}
+
+.mydrops-publication-date {
+  position: absolute !important;
+  bottom: 8px !important;
+  left: 8px !important;
+  right: auto !important;
+  top: auto !important;
+  margin: 0 !important;
+  background: rgba(0, 0, 0, 0.65) !important; 
+  padding: 3px 6px !important;
+  border-radius: 6px !important;
+  font-size: 10px !important;
+}
