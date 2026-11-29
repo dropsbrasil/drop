@@ -1224,3 +1224,50 @@ body {
   margin: 0 !important;
   width: fit-content !important; /* Força a caixinha a ter o tamanho exato do texto */
 }
+
+/* 1. Quebra o Flexbox que está empurrando a data para o meio */
+.mydrops-publication-overlay {
+  display: block !important; 
+}
+
+/* 2. Trava os selos do topo (Vídeo/Foto, 13h/24h) no teto */
+.mydrops-publication-top {
+  position: absolute !important;
+  top: 8px !important;
+  left: 8px !important;
+  right: 8px !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  z-index: 10 !important;
+}
+
+/* 3. Trava a barra inferior no chão */
+.mydrops-publication-bottom {
+  position: absolute !important;
+  bottom: 8px !important;
+  left: 8px !important;
+  right: 8px !important;
+  display: flex !important;
+  justify-content: flex-start !important; /* Joga a data para a esquerda */
+  align-items: flex-end !important;
+  z-index: 10 !important;
+}
+
+/* 4. Efeito Vidro Embaçado (Glassmorphism) na Data */
+.mydrops-publication-date {
+  background: rgba(0, 0, 0, 0.35) !important; /* Preto quase transparente */
+  backdrop-filter: blur(12px) !important; /* Desfoque de vidro */
+  -webkit-backdrop-filter: blur(12px) !important; /* Compatibilidade */
+  border: 1px solid rgba(255, 255, 255, 0.2) !important; /* Borda clarinha de vidro */
+  border-radius: 8px !important; /* Cantos arredondados */
+  padding: 4px 8px !important; /* Respiro interno */
+  margin: 0 !important;
+  width: fit-content !important; /* A caixinha abraça só o texto */
+  
+  /* Remove contornos antigos do texto */
+  text-shadow: none !important; 
+  -webkit-text-stroke: 0 !important;
+  color: #fff !important;
+  font-size: 10px !important;
+  line-height: 1.2 !important;
+}
