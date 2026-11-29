@@ -1059,3 +1059,22 @@ body {
   text-align: center !important;
   color: #94a3b8 !important;
 }
+
+/* FIX: Safe area no topo do modo expandido */
+.mydrops-publication-viewer.modo-expandido {
+  /* Garante que o container comece abaixo da barra de status */
+  padding-top: calc(var(--safe-area-inset-top, env(safe-area-inset-top, 0px)) + 10px) !important;
+  box-sizing: border-box !important;
+}
+
+.mydrops-publication-viewer.modo-expandido .mydrops-pub-topbar {
+  /* Afasta a barra superior do topo da tela */
+  margin-top: 0 !important;
+  position: relative !important;
+  z-index: 100 !important;
+}
+
+.mydrops-publication-viewer.modo-expandido .mydrops-pub-expandir {
+  /* Garante que o botão de expandir/minimizar não cole no teto */
+  margin-top: 5px !important;
+}
