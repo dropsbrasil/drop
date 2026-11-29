@@ -1125,3 +1125,28 @@ body {
   border-radius: 6px !important;
   font-size: 10px !important;
 }
+
+/* FIX DEFINITIVO: Data no rodapé da miniatura */
+.mydrops-publication-overlay {
+  /* Restaura o comportamento original de separar topo e fundo */
+  justify-content: space-between !important; 
+}
+
+.mydrops-publication-bottom {
+  /* Força o container da data a ir para o fundo da imagem */
+  margin-top: auto !important; 
+  width: 100% !important;
+}
+
+.mydrops-publication-date {
+  /* Tira o absolute e deixa o flexbox posicionar */
+  position: relative !important;
+  bottom: auto !important;
+  left: auto !important;
+  
+  /* Fundo escuro para a data não sumir na imagem */
+  background: rgba(0, 0, 0, 0.65) !important; 
+  padding: 4px 8px !important;
+  border-radius: 6px !important;
+  margin: 0 !important;
+}
