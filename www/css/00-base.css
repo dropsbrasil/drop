@@ -1329,3 +1329,55 @@ body {
   text-shadow: none !important;
   -webkit-text-stroke: 0 !important;
 }
+
+/* =========================================
+   FIX FINAL: DATA NA ESQUERDA, REAÇÕES NA DIREITA
+   ========================================= */
+
+/* 1. Trava o fundo e separa os itens (data e reações) */
+.mydrops-publication-bottom {
+  display: flex !important;
+  position: absolute !important;
+  bottom: 8px !important;
+  left: 8px !important;
+  right: 8px !important;
+  justify-content: space-between !important; /* Joga um para cada lado */
+  align-items: flex-end !important; /* Alinha os dois na base */
+  z-index: 20 !important;
+  pointer-events: none; /* O clique passa pela barra, mas ativa nos botões */
+}
+
+/* 2. A Data com Efeito Vidro (Agora no fluxo normal do flex) */
+.mydrops-publication-date {
+  position: relative !important; 
+  bottom: auto !important;
+  left: auto !important;
+  width: fit-content !important;
+  
+  /* Efeito de Vidro */
+  background: rgba(15, 23, 42, 0.5) !important; 
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 6px !important;
+  padding: 4px 8px !important;
+  margin: 0 !important;
+  
+  /* Texto */
+  color: #fff !important;
+  font-size: 10px !important;
+  line-height: 1.2 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  text-shadow: none !important;
+  -webkit-text-stroke: 0 !important;
+  
+  pointer-events: auto; /* Reativa o clique na data */
+}
+
+/* 3. Garante que o botão de reações fique alinhado e clicável */
+.mydrops-publication-bottom > *:not(.mydrops-publication-date) {
+  pointer-events: auto;
+  margin: 0 !important;
+}
